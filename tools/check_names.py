@@ -20,8 +20,8 @@ def main(targets):
         if k > 1:
             bad += 1
             print(f"имя «{name}» дано {k} зрителям")
-    # Склонения ловим по основе: к форме ника может прирасти окончание до трёх букв.
-    forms = {f: re.compile(rf"(?<![а-яёa-z]){re.escape(f)}[а-яё]{{0,3}}(?![а-яёa-z])", re.I) for v in table.values() for f in v["forms"]}
+    # Склонения ловим по основе: к форме ника может прирасти окончание до трёх букв; отчества («Иван Васильевич») не ник.
+    forms = {f: re.compile(rf"(?<![а-яёa-z]){re.escape(f)}(?!ич)[а-яё]{{0,3}}(?![а-яёa-z])", re.I) for v in table.values() for f in v["forms"]}
     files = [p for t in targets for p in ([Path(t)] if Path(t).is_file() else sorted(Path(t).rglob("*.md")))]
     for p in files:
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):

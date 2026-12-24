@@ -112,10 +112,11 @@ def merge(sid, asr):
     return {"id": sid, "duration": duration, "models": [BASE, *others], "stats": dict(stats), "words": words}
 
 
-def render(doc):
+def render(doc, tick=0):
     """Черновик для редактора: абзацы с таймкодами, спорное слово{варианты других моделей}, {+пропущенное основой}, ∅ — модель не слышала слова.
-    Знак ~ внутри скобок: так услышала только одна модель."""
-    lines, cur, prev = [], [], None
+    Знак ~ внутри скобок: так услышала только одна модель.
+    tick > 0 ставит внутри абзацев отметки времени ⟨00:12:30⟩ не реже чем раз в tick секунд."""
+    lines, cur, prev, marked = [], [], None, 0
     for w in doc["words"]:
         gap = w["t"] - prev if prev is not None else 0
         if prev is None or gap >= PARAGRAPH_GAP_S:
@@ -123,7 +124,10 @@ def render(doc):
                 lines.append("".join(cur))
             if gap >= SILENCE_S:
                 lines.append(f"[молчание {gap:.0f} с]")
-            cur = [f"[{stamp(w['t'])}]"]
+            cur, marked = [f"[{stamp(w['t'])}]"], w["t"]
+        elif tick and w["t"] - marked >= tick:
+            cur.append(f" ⟨{stamp(w['t'])}⟩")
+            marked = w["t"]
         weak = "~" if w.get("weak") else ""
         text = f"{{{weak}+{w['w']}}}" if w.get("added") else w["w"]
         if w.get("alt"):

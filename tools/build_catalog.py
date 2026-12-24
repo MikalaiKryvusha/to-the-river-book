@@ -15,11 +15,11 @@ SAME_S = 60          # записи с такой разницей длител�
 ORDINALS = {"перв": 1, "втор": 2, "трет": 3, "четверт": 4, "четвёрт": 4, "пят": 5, "шест": 6,
             "седьм": 7, "восьм": 8, "девят": 9, "десят": 10}
 # Rutube обрезает названия на 100 знаках, и у трёх роликов номер потерял хвост.
-CUT_TITLES = {"Благословение на труд": 48, "О пожаре в соборе": 44, "КЛЮЧ ОТ ВСЕХ ДВЕРЕЙ": None}
-UNNUMBERED_ID = {"КЛЮЧ ОТ ВСЕХ ДВЕРЕЙ": "10x"}
+# Номер «Ключа от всех дверей» Сергей называет сам: 108@00:06:52.
+CUT_TITLES = {"Благословение на труд": 48, "О пожаре в соборе": 44, "КЛЮЧ ОТ ВСЕХ ДВЕРЕЙ": 108}
 SKIP = ["Душевный Разговорный Стрим 1"]  # авторский монтаж зрителя, не запись эфира
 # Даты из описаний самих записей.
-DATES = {1: "2018-12-18", 80: "2019-08-19", 207: "2021-12-30", 211: "2022-02-22"}
+DATES = {1: "2018-12-18", 80: "2019-08-19", 108: "2019-11-26", 207: "2021-12-30", 211: "2022-02-22"}
 # Посты «Стрим начался» идут подряд, первый из них — трансляция 160. Опорные номера проверяются ниже.
 TELEGRAM_FIRST = 160
 TELEGRAM_ANCHORS = {166: "A92yv23z57I", 179: "R-JDfPfaHFI", 189: "XRR_SEX2Fqg", 200: "SseI8RYm24g"}
@@ -46,6 +46,9 @@ def parse_number(title):
 
 
 def clean(title):
+    for key, n in CUT_TITLES.items():  # возвращаем номеру потерянный хвост
+        if key in title:
+            title = re.sub(r"№\d+$", f"№{n}", title)
     title = re.sub(r"\[[^\]]*\]?|\(\d\)\s*$|\.\d$", "", title)
     title = re.sub(r"^Идущий к Реке\.?\s*(Серж Дур[- ]Дачник)?\.?\s*", "", title.strip())
     return re.sub(r"\s+", " ", title).strip()
@@ -79,7 +82,7 @@ def main():
         part = re.search(r"\(?Часть\s*(\d)", v["title"])
         rows.append({"number": parse_number(v["title"]), "part": int(part.group(1)) if part else None, "source": "rutube", "official": False,
                      "duration": v["duration"], "url": f"https://rutube.ru/video/{v['id']}/", "title": clean(v["title"]),
-                     "id": next((i for k, i in UNNUMBERED_ID.items() if k in v["title"]), None), "note": v["description"]})
+                     "id": None, "note": v["description"]})
     groups, unknown = {}, []
     for r in rows:
         sid = r["id"] or (f"{r['number']:03d}" + (f"-{r['part']}" if r["part"] else "") if r["number"] else None)

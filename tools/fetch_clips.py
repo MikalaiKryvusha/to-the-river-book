@@ -30,7 +30,8 @@ def fetch(c):
 
 def main():
     CLIPS.mkdir(parents=True, exist_ok=True)
-    clips = [c for c in json.loads((CATALOG.parent / "best_moments.json").read_text(encoding="utf-8")) if c["rutube"]]
+    # В плейлисте Сергея несколько роликов стоят дважды, поэтому берём каждый по одному разу.
+    clips = list({c["youtube"]: c for c in json.loads((CATALOG.parent / "best_moments.json").read_text(encoding="utf-8")) if c["rutube"]}.values())
     failed = 0
     with ThreadPoolExecutor(3) as pool:
         for f in as_completed([pool.submit(fetch, c) for c in clips]):

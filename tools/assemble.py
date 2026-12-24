@@ -62,6 +62,9 @@ def main():
         row = by_nick[key]
         if a.id not in row["seen"]:
             row["seen"].append(a.id)
+        if row.get("asis"):  # выдуманный ник, а не имя: Сергей обыгрывает настоящий вслух, и шутка должна сохраниться
+            form = morph.parse(row["name"])[0].inflect({CASES[case], "sing"})
+            return form.word.capitalize() if form else row["name"]
         return inflect(row["name"], case, gender)
 
     date = ""

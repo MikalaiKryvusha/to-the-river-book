@@ -99,3 +99,7 @@
 - **[agent] A background task dies at two hours.** The recognition queue stood idle from 06:27 to 10:04 because its end was not noticed. The queue now ends by itself and must be started again while anything is left.
 - **[editing] The fidelity check pays for itself.** On the first part it caught «мне три года было» written for «меня в три года, правда, брали».
 - **[sources] A YouTube playlist listing without a language gives 100 items and translated titles.** With `--extractor-args "youtube:lang=ru"` and a fresh yt-dlp the same playlist gave 165 items with the original titles.
+- **[sources] Sergei dates every stream himself.** He opens with «на дворе и на календаре …» and closes with the date after «да пребудет с вами благодать»; later streams also name their number. Trust that over a re-uploader's title: «№10» was #108.
+- **[agent] Helpers are cheap only with one prepared file and few steps.** Three helpers spent about 950 thousand tokens on one chapter: the KAIF entry read plus some sixty small calls each. `tools/split_for_edit.py` now writes a packet with the rules, a sample and the text.
+- **[privacy] A check that prints lost text also prints what was left out on purpose.** `tools/check_fidelity.py` hides the text around the mark «не приводится».
+- **[privacy] The public repository gets no example taken from a private passage.** A draft of the editing guide quoted a timecode and the subject of an omitted fragment; it was caught before the commit.

@@ -26,6 +26,9 @@ import { readFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 export const MARKER = '[KAIF subagent preamble v1]';
+// LOCAL DIVERGENCE of to-the-river-book, the owner's word of 2026-12-24 11:53 («1 разрешаю»): a chapter editor gets a packet with
+// everything the job needs, so it skips the canon read. Only a task that opens with this tag; every other subagent reads the canon.
+export const CHAPTER_EDITOR = '[chapter editor]';
 const RESUME_SKILL = join('.kaif', 'skills-canonical', 'resume', 'SKILL.md');
 const LOG = join('.kaif', 'subagent-preamble.jsonl');
 const SUBAGENT_TOOLS = new Set(['Agent', 'Task']);
@@ -63,6 +66,7 @@ export function preamble(list) {
 export function rewrite(toolName, input, root) {
   if (!SUBAGENT_TOOLS.has(toolName) || !input || typeof input !== 'object' || typeof input.prompt !== 'string') return null;
   if (!input.prompt.trim() || input.prompt.includes(MARKER)) return null;
+  if (input.prompt.startsWith(CHAPTER_EDITOR)) return null;
   const list = readingList(root);
   if (list.length === 0) return null;
   return { ...input, prompt: preamble(list) + input.prompt };
