@@ -80,6 +80,9 @@
 
 ## Entries
 
+- 2026-12-24 · #privacy · A fidelity diagnostic can quote a private number from the source even after both editions mask it. Print word positions for the affected parts and keep the original thresholds. Mechanized in `testcases/test_chapter_edit.py`, `test_private_words_stay_out_of_diagnostics`.
+- 2026-12-24 · #editing · Check namesakes by context. In 007 the same diminutive addressed three people. Preserve the spoken name in book 1 and use distinct private keys for the short forms in book 2. Verify against earlier full names in the assembled text.
+
 - 2026-12-24 · #editing · An omitted song may be sung by the speaker, quoted or played from a recording. The same editorial rule applies in all three cases. Mechanized in `testcases/test_chapter_edit.py`, `test_recorded_song_and_quoted_song`.
 - 2026-12-24 · #asr · Overlapping messages read by a synthesized voice are sometimes absent from all transcripts. Compare against the audio when the speaker repeats a question or stops to listen. Observed in 003 at 02:13:55 and 02:18:29.
 

@@ -59,6 +59,18 @@ class Editing(unittest.TestCase):
         self.assertEqual(check_fidelity.chapter(self.parts / "book1_1.md"),
                          ["начало", check_fidelity.OMITTED, "середина", check_fidelity.OMITTED, "конец"])
 
+    def test_private_words_stay_out_of_diagnostics(self):
+        self.write("part_1.md", "[00:00:00] Начало. Секретный условный фрагмент текста. Конец.")
+        for replacement, visible in [("[личные данные]", False), ("", True)]:
+            self.write("book1_1.md", f"[00:00:00] Начало. {replacement} Конец.")
+            result = subprocess.run([sys.executable, check_fidelity.__file__, self.parts / "part_1.md",
+                                     self.parts / "book1_1.md"], capture_output=True, encoding="utf-8")
+            with self.subTest(replacement=replacement):
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("ПРЕВЫШЕНО", result.stdout)
+                self.assertIn("потеряно:", result.stdout)
+                self.assertEqual("секретный" in result.stdout, visible)
+
     def test_minutes_in_header(self):
         self.write("book2_1.md", "## Привет\nПривет, {{Тест|им|м}}!")
         data = json.loads(self.catalog.read_text(encoding="utf-8"))

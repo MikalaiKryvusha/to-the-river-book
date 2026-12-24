@@ -4,6 +4,7 @@
 Книга 1 обязана сохранить почти все слова. В книге 2 законно исчезают слова-связки и повторы.
 Печатает потерянные и чужие места, код 1 при превышении пределов.
 Текст рядом с пометками «не приводится» и «дальше поёт песню…» не печатается и потерей не считается: он убран намеренно.
+В частях с пометкой «[личные данные]» выводятся позиции расхождений без цитат. Подсчёт потерь остаётся прежним.
 """
 import argparse, re, sys
 from pathlib import Path
@@ -88,10 +89,18 @@ def main():
         if op.tag in ("insert", "replace"):
             for j in range(op.dest_start, op.dest_end):
                 alien[j] = text[j] != OMITTED and text[j] not in known and not any(k[:4] == text[j][:4] for k in base[max(0, op.src_start - 4):op.src_end + 4])
-    for i, j in runs(lost, LOST_RUN[a.book]):
-        print("потеряно:", " ".join(base[max(0, i - 4):i]), "[[", " ".join(base[i:j]), "]]")
-    for i, j in runs(alien, ALIEN_RUN):
-        print("чужое:   ", " ".join(text[max(0, i - 4):i]), "[[", " ".join(text[i:j]), "]]")
+    # [TESTED: 2026-12-24 · три номера в 007 скрыты, testcases/reports/2026-12-24_007.md]
+    # Номера из расшифровки могут попасть и в соседний фрагмент отчёта.
+    private = "[личные данные]" in a.chapter.read_text(encoding="utf-8").lower()
+    for label, flags, threshold, tokens in (
+        ("потеряно:", lost, LOST_RUN[a.book], base),
+        ("чужое:", alien, ALIEN_RUN, text),
+    ):
+        for i, j in runs(flags, threshold):
+            if private:
+                print(label, f"слова {i + 1}–{j}, текст скрыт")
+            else:
+                print(label, " ".join(tokens[max(0, i - 4):i]), "[[", " ".join(tokens[i:j]), "]]")
     p_lost, p_alien = 100 * sum(lost) / max(1, len(base)), 100 * sum(alien) / max(1, len(text))
     ok = p_lost <= LIMIT[a.book][0] and p_alien <= LIMIT[a.book][1]
     print(f"{a.chapter.name}: слов {len(base)} → {len(text)}, потеряно {p_lost:.1f} %, чужих {p_alien:.1f} % — {'в пределах' if ok else 'ПРЕВЫШЕНО'}" + (f"; убрано намеренно слов {hidden}" if hidden else ""))

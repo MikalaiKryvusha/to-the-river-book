@@ -1,6 +1,6 @@
 # Research 02 — What Sergei himself says about a book
 
-> **Created:** 2026-12-24 · **Parent:** `MASTER_PLAN.md`, decision 2026-12-24 04:43 (permission) · **Status:** streams 001–011 searched. The three matches in 008 are about astronomy books. The match in 010 at 00:44:31 concerns books by other authors. No matches in 009 or 011. No permission located yet. · **Outbound:** the quote of the permission → the opening pages of books 1 and 2
+> **Created:** 2026-12-24 · **Parent:** `MASTER_PLAN.md`, decision 2026-12-24 04:43 (permission) · **Status:** streams 001–012 searched. The three matches in 008 are about astronomy books. The match in 010 at 00:44:31 concerns books by other authors. No matches in 009, 011 or 012. No permission located yet. · **Outbound:** the quote of the permission → the opening pages of books 1 and 2
 
 Method: `python tools/find_phrase.py "^книг[уаеиой]" "напиш|написа|напечат|издат|материал|собер" --near 25`. Repeat as new streams are transcribed.
 
