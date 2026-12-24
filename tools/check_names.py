@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 def main(targets):
     table = json.loads((STORE / "names.json").read_text(encoding="utf-8"))
     bad = 0
-    for name, k in Counter(v["name"] for v in table.values()).items():
+    for name, k in Counter(v["name"] for v in table.values() if not v.get("alias_of")).items():
         if k > 1:
             bad += 1
             print(f"имя «{name}» дано {k} зрителям")

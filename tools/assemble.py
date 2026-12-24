@@ -62,6 +62,10 @@ def main():
         row = by_nick[key]
         if a.id not in row["seen"]:
             row["seen"].append(a.id)
+        if "cases" in row:  # имя с фамилией или ласковая форма: падежи записаны в таблице
+            return row["cases"][case]
+        if row.get("asis") and case == "им":
+            return row["name"]
         if row.get("asis"):  # выдуманный ник, а не имя: Сергей обыгрывает настоящий вслух, и шутка должна сохраниться
             form = morph.parse(row["name"])[0].inflect({CASES[case], "sing"})
             return form.word.capitalize() if form else row["name"]
@@ -79,7 +83,8 @@ def main():
         text = "\n\n".join(p.read_text(encoding="utf-8").strip() for p in parts)
         text = MARK.sub(name_for, text)
         if "{{" in text or "}}" in text:
-            sys.exit("осталась неразобранная метка: " + text[max(0, text.index("{{") - 40):text.index("{{") + 60])
+            at = min(text.find(x) for x in ("{{", "}}") if x in text)
+            sys.exit("осталась неразобранная метка: " + text[max(0, at - 40):at + 60])
         head = f"# Трансляция №{stream['number']}.{date}\n\n"
         if book == 1:
             head += f"> Источник: [запись трансляции]({stream['url']}), {round(stream['duration'] / 60)} минут. Время в скобках отсчитывается от начала записи. Имена зрителей и частных людей вымышленные.\n\n"
