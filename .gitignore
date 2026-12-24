@@ -32,6 +32,11 @@ interviews/decisions/*.lock
 /data/models/
 /data/asr/
 /data/tmp/
+/book/1-transcripts/
+/preview/
+/edit/
+/names.json
+book1_*.md
 
 # Портрет голоса владельца: только локально, репозиторий публичный
 /AUTHOR_STYLOMETRY.md

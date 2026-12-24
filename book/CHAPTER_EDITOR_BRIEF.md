@@ -13,6 +13,7 @@ Everything you need is in ONE file per part, a packet with the rules, an accepte
 Write only `book1_<A>.md`, `book2_<A>.md`, `book1_<B>.md`, `book2_<B>.md` in `F:\ai_sandbox\to-the-river\edit\<ID>\`. Economy matters: one Write call per file, one check run, then corrections in a single pass and one more check run. Aim for about 12 tool calls in total. No H1, no metadata. Book 1 starts with a time mark. Book 2 starts with a `## ` heading, or with plain text if the part continues the previous topic. No commits, no pushes, no GPU, no subagents. Web search only for the author of a poem or a song you cannot name for certain.
 
 ## 3. Role
+Book 1 is private and preserves original names exactly as spoken. Keep the matching original-name marks in BOTH sets of parts, including private people and variants of the same nickname. The assembler restores the originals in book 1 and substitutes pseudonyms only in book 2. Do not invent a name yourself.
 Builder: a careful literary editor, native in Russian. Not a co-author: add nothing, soften nothing, summarise nothing. Cover the whole part from its first to its last timecode in both books. Profanity stays complete. Viewers' names only as `{{ник|падеж|род}}`.
 
 ## 4. Report
