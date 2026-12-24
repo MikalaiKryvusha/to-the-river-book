@@ -16,7 +16,7 @@
 ## С чего начать следующую сессию
 
 1. **Очередь распознавания.** `node D:/work/ai_sandbox/_tools/machine-lock.mjs status`, затем в фоне `python tools/listen_all.py`. Очередь ждёт замок сама, заканчивает через 112 минут, её нужно запускать снова, пока есть что слушать.
-2. **Глава 003.** Восемь частей, пакеты готовы. На помощника две части, пишет он `book1_N.md` и `book2_N.md` в `F:/ai_sandbox/to-the-river/edit/003/`, проверка `.venv/Scripts/python.exe tools/check_part.py 003 N M`. Задание начинается с метки `[chapter editor]`, тогда канон помощник не читает. В задании нужно просить один файл за одну запись и около 12 шагов на всё.
+2. **Глава 003.** Восемь частей, пакеты готовы. На помощника две части, пишет он `book1_N.md` и `book2_N.md` в `F:/ai_sandbox/to-the-river/edit/003/`, проверка `.venv/Scripts/python.exe tools/check_part.py 003 N M`. Готовый текст задания: `book/CHAPTER_EDITOR_BRIEF.md`. В задании нужно просить один файл за одну запись и около 12 шагов на всё.
 3. **Имена и сборка.** Метки `{{…}}` из частей сверить с `names.json`: разные формы одного ника получают одно имя через `alias_of`, обыгранный вслух ник получает имя, которое сохраняет шутку, ласковые формы и фамилии записываются с падежами в `cases`. Потом `tools/assemble.py 003`, `tools/check_names.py F:/ai_sandbox/to-the-river/book`, `tools/check_swearing.py`, выборочное чтение, `tools/preview.py 003`, отправка в приватный архив.
 4. Дальше главы 004–007 подряд, о каждой у Николая не спрашивать (правило 15 в `HOUSE_RULES.md`), затем новые по мере прослушивания: `date_streams.py`, `build_catalog.py`, `consensus.py`, `split_for_edit.py`.
 5. Если Николай просит «проверь канал»: `python tools/fetch_sources.py`, затем `python tools/build_catalog.py`, новинки он печатает сам.
