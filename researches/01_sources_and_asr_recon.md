@@ -18,11 +18,11 @@ Observed 2026-12-24 with yt-dlp 2026.03.17, the Rutube public API and the public
 | VK `club182789325` | a mirror of YouTube videos, uploader "Youtube" | #209 found, the listing is not readable | single videos public |
 
 Catalog: `data/catalog/streams.md`, built by `tools/build_catalog.py` from `tools/fetch_sources.py`.
-Available: 92 recordings, 89 distinct numbers, 246.9 h. The highest number seen is 211, so 122 numbers have no recording we can reach.
+Available: 92 recordings, 90 distinct numbers, 246.9 h. The highest number seen is 211, so 121 numbers have no recording we can reach.
 The numbering is taken from titles. Whether every number from 1 to 211 was really aired is not verified.
 Not found: torrents (web search), archive.org (its search returned errors on 2026-12-24, so this is unknown, not absent). Wayback Machine copies of the closed YouTube videos are being checked slowly because of rate limits.
 
-Dates: #1 is 2018-12-18 by its own description. Telegram has 52 "Стрим начался" posts from 2021-02-06 to 2022-02-22; counted in order from #160 they agree with every independent anchor (#166, #179, #189, #200 by YouTube id, #207 and #211 by date), so #160-#211 are dated. #80 carries its date in the title. The rest need dating from what is said in them.
+Dates: #1 is 2018-12-18 by its own description. Telegram has 52 "Стрим начался" posts from 2021-02-06 to 2022-02-22; counted in order from #160 they agree with every independent anchor (#166, #179, #189, #200 by YouTube id, #207 and #211 by date), so #160-#211 are dated. #80 carries its date in the title. The rest are dated by `tools/date_streams.py`: Sergei names the date at the start and at the end of every stream.
 
 YouTube started answering "confirm you're not a bot" after about 60 metadata requests. Keep YouTube requests few and spaced. Browser cookies are not used without the owner's word.
 
