@@ -12,6 +12,19 @@ from paths import STORE
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+# [TESTED: 2026-12-24 · обе ошибки пойманы в 002, testcases/reports/2026-12-24_marks.md]
+# Общая разметка для редактора, проверки полноты и сборщика.
+# Фигурные скобки в готовой части допустимы только в составе целой метки.
+MARK = re.compile(r"\{\{([^{}|\r\n]+)\|(им|род|дат|вин|тв|пр)\|([мж])\}\}")
+
+
+def bad_mark_line(text):
+    """Вернуть номер первой строки с остатками разметки, не печатая личных данных."""
+    for number, line in enumerate(text.splitlines(), 1):
+        if "{" in line or "}" in line:
+            if re.search(r"[{}]", MARK.sub("", line)) or any(not m[1].strip() for m in MARK.finditer(line)):
+                return number
+
 
 def main(targets):
     table = json.loads((STORE / "names.json").read_text(encoding="utf-8"))

@@ -80,6 +80,17 @@
 
 ## Entries
 
+### EXP-0002 · 2026-12-24 · ❌→✅ · #editing #privacy
+class: guard-not-proven-against-threat
+**Context:** Two extra opening braces became part of a name in both books. The same person got two pseudonyms.
+**Tried / did:** Compared the private name index against the original parts and checked all parts for unmatched braces.
+**Result:** The old checker missed both occurrences in 002 part 6. The new checker flagged both lines and assembly refused the malformed chapter.
+**Lesson:** Validate the whole markup before assigning any names. A matching substring can conceal a malformed key.
+**Repro:** `.venv/Scripts/python.exe testcases/test_chapter_edit.py`
+**Trigger:** Checking or assembling edited parts.
+**Not for:** Model output, where braces indicate disputed words.
+mechanized: tools/check_names.py (shared by tools/check_part.py and tools/assemble.py)
+
 ### EXP-0001 · 2026-01-01 · ✅ · #example #meta
 **Context:** first task after KAIF was deployed into this project (example entry — replace with real ones).
 **Tried / did:** wrote the first real lesson here in the canonical format.

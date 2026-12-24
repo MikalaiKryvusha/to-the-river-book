@@ -11,6 +11,7 @@ from pathlib import Path
 from rapidfuzz.distance import Levenshtein
 
 from consensus import FILLERS, norm
+from check_names import MARK
 
 sys.stdout.reconfigure(encoding="utf-8")
 OMITTED = "⊘"        # след пометки «не приводится» в потоке слов
@@ -37,14 +38,15 @@ def source(path):
 
 def chapter(path):
     """Только речь: без заголовков, пометок в скобках, комментариев, адресов и служебных строк."""
-    out, started = [], False
+    # [TESTED: 2026-12-24 · учтено начало 002/6, testcases/reports/2026-12-24_marks.md]
+    # Начало части иногда продолжает предыдущую тему без заголовка.
+    out = []
     for line in path.read_text(encoding="utf-8").splitlines():
-        started = started or line.startswith(("[", "**[", "## "))
-        if not started or line.startswith(("#", "<!--")) or line.startswith("*Комментарий"):
+        if line.startswith(("#", "<!--", "> Источник:", "*Комментарий")):
             continue
         if re.match(r"^\*Зрител", line):  # пересказ редактора не в счёт, а прочитанный Сергеем вопрос в кавычках в счёт
             line = " ".join(re.findall(r"«(.*?)»", line))
-        line = re.sub(r"\{\{([^}|]*)[^}]*\}\}", r" \1 ", line)
+        line = MARK.sub(r" \1 ", line)
         line = re.sub(r"\[[^\]]*(?:не приводится|дальше (?:поёт|читает|приводит))[^\]]*\]", f" {OMITTED} ", line)
         line = re.sub(r"`[^`]*`|\*\*.*?\*\*|\[[^\]]*\]", " ", line)
         for k, piece in enumerate(line.split(OMITTED)):

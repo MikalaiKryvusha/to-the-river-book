@@ -6,6 +6,7 @@ import re, subprocess, sys
 from pathlib import Path
 
 from paths import STORE
+from check_names import bad_mark_line
 
 sys.stdout.reconfigure(encoding="utf-8")
 TOOLS = Path(__file__).resolve().parent
@@ -42,12 +43,11 @@ def main(sid, parts):
                 if x:
                     bad += name != "долго без отметки времени"
                     print(f"  {f.name}: {name}: {x[:6]}")
-            marks = re.findall(r"\{\{([^}]*)\}\}", text)
-            broken = [m for m in marks if not re.fullmatch(r"[^|]+\|(им|род|дат|вин|тв|пр)\|[мж]", m)]
-            left = re.findall(r"\{[~+][^}]*\}|⟨[^⟩]*⟩", text)
-            if broken or left:
+            line = bad_mark_line(text)
+            if line or re.search(r"[⟨⟩]", text):
                 bad += 1
-                print(f"  {f.name}: битые метки имён {broken[:5]}, остатки входной разметки {left[:5]}")
+                print(f"  {f.name}: ошибка в метке имени или остатки входной разметки" +
+                      (f", строка {line}" if line else ""))
         pair = [str(d / f"book{b}_{n}.md") for b in (1, 2)]
         if all(Path(p).exists() for p in pair):
             r = subprocess.run([sys.executable, str(TOOLS / "check_swearing.py"), *pair], capture_output=True, text=True, encoding="utf-8")

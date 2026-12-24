@@ -11,6 +11,7 @@ from pathlib import Path
 import pymorphy3
 
 from paths import CATALOG, STORE
+from check_names import MARK, bad_mark_line
 
 sys.stdout.reconfigure(encoding="utf-8")
 CASES = {"им": "nomn", "род": "gent", "дат": "datv", "вин": "accs", "тв": "ablt", "пр": "loct"}
@@ -18,7 +19,6 @@ MONTHS = "января февраля марта апреля мая июня и
 POOL = {"м": "Тимофей Захар Мирон Елисей Гордей Назар Лука Прохор Савелий Матвей Богдан Яков Лаврентий Платон Демьян Игнат Ефим Макар Арсений Родион Филипп Трофим "
              "Климент Остап Фёдор Семён Григорий Леонид Валентин Герман Эдуард Аркадий Юлиан Всеволод Святослав Мстислав Ярополк Добрыня Никифор Панкрат Кузьма Архип".split(),
         "ж": "Агата Варвара Глафира Ульяна Пелагея Серафима Злата Василиса Таисия Аглая Клавдия Зоя Нина Лидия Тамара Римма Инга Эльвира Регина Ярослава".split()}
-MARK = re.compile(r"\{\{([^}|]+)\|([^}|]+)\|([^}|]+)\}\}")
 morph = pymorphy3.MorphAnalyzer()
 
 
@@ -75,16 +75,23 @@ def main():
     if stream["date"]:
         y, mo, d = stream["date"].split("-")
         date = f" {int(d)} {MONTHS[int(mo) - 1]} {y} года"
+    # [TESTED: 2026-12-24 · остановка и сборка 002, testcases/reports/2026-12-24_marks.md]
+    # Проверяем обе книги до назначения имён и записи первой главы.
+    chapters = []
     for book, folder in ((1, "1-transcripts"), (2, "2-konspekt")):
         parts = sorted((STORE / "edit" / a.id).glob(f"book{book}_*.md"), key=lambda p: int(re.search(r"_(\d+)", p.stem).group(1)))
         total = len(list((STORE / "edit" / a.id).glob("part_*.md")))
         if len(parts) != total:
             sys.exit(f"книга {book}: готово частей {len(parts)} из {total}")
-        text = "\n\n".join(p.read_text(encoding="utf-8").strip() for p in parts)
-        text = MARK.sub(name_for, text)
-        if "{{" in text or "}}" in text:
-            at = min(text.find(x) for x in ("{{", "}}") if x in text)
-            sys.exit("осталась неразобранная метка: " + text[max(0, at - 40):at + 60])
+        blocks = []
+        for part in parts:
+            block = part.read_text(encoding="utf-8")
+            if line := bad_mark_line(block):
+                sys.exit(f"{part.name}:{line}: ошибка в метке имени или остатки входной разметки")
+            blocks.append(block.strip())
+        chapters.append((book, folder, "\n\n".join(blocks)))
+    for book, folder, chapter in chapters:
+        text = MARK.sub(name_for, chapter)
         head = f"# Трансляция №{stream['number']}.{date}\n\n"
         if book == 1:
             head += f"> Источник: [запись трансляции]({stream['url']}), {round(stream['duration'] / 60)} минут. Время в скобках отсчитывается от начала записи. Имена зрителей и частных людей вымышленные.\n\n"
