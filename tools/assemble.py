@@ -79,7 +79,7 @@ def main():
             sys.exit("осталась неразобранная метка: " + text[max(0, text.index("{{") - 40):text.index("{{") + 60])
         head = f"# Трансляция №{stream['number']}.{date}\n\n"
         if book == 1:
-            head += f"> Источник: [запись трансляции]({stream['url']}), {round(stream['duration'] / 60)} минут. Время в скобках отсчитывается от начала записи. Имена зрителей вымышленные.\n\n"
+            head += f"> Источник: [запись трансляции]({stream['url']}), {round(stream['duration'] / 60)} минут. Время в скобках отсчитывается от начала записи. Имена зрителей и частных людей вымышленные.\n\n"
         dst = a.out / folder / f"{a.id}.md"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(head + text + "\n", encoding="utf-8", newline="\n")
