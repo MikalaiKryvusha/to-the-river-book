@@ -488,7 +488,7 @@ successes). Living reference — never DONE-tagged.
 | **GitHub repository** | `https://github.com/MikalaiKryvusha/to-the-river-book` |
 | **Local project folder** | `D:\work\ai_sandbox\to-the-river` |
 | **Author / owner** | `Mikalai Kryvusha` |
-| **License** | not chosen yet, interview 001, question 2 |
+| **License** | `LICENSE.md`: text of books 1-2 belongs to Sergei Simakov, text of books 3-4, labour and layout to Mikalai Kryvusha |
 
 > Keep one canonical spelling for names/paths/URLs and use it everywhere. If you find an old/renamed
 > identifier in historical docs, normalize it to the canonical value above.
