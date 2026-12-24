@@ -80,6 +80,11 @@
 
 ## Entries
 
+- 2026-12-24 · #editing · Check the number of links against the headings. Pandoc wrapped a long opening tag in 003 and the contents list silently lost a chapter section. Mechanized in `testcases/test_chapter_edit.py`, `test_long_heading_in_preview`.
+- 2026-12-24 · #privacy · A word from a username can also be the title in a fictional character's name. Verify the transcript. Only the exact public phrase belongs in that form's private `public_mentions` list. Mechanized in `testcases/test_chapter_edit.py`, `test_exact_public_mention`. The public push checker has no exemptions.
+
+- 2026-12-24 · #editing · Printed durations need case agreement too. The header of 002 used a plural after 194. Repro and mechanized check in `testcases/test_chapter_edit.py`, `test_minutes_in_header`.
+
 ### EXP-0002 · 2026-12-24 · ❌→✅ · #editing #privacy
 class: guard-not-proven-against-threat
 **Context:** Two extra opening braces became part of a name in both books. The same person got two pseudonyms.

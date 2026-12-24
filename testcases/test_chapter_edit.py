@@ -9,7 +9,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import assemble
 import check_fidelity
+import check_names
 import check_part
+import preview
 
 
 class Editing(unittest.TestCase):
@@ -48,6 +50,43 @@ class Editing(unittest.TestCase):
         self.write("book2_1.md", "Я видел реку.\n\n## Вечер\n\nА потом стемнело.")
         self.assertEqual(check_fidelity.chapter(self.parts / "book2_1.md"),
                          "я видел реку а потом стемнело".split())
+
+    def test_minutes_in_header(self):
+        self.write("book2_1.md", "## Привет\nПривет, {{Тест|им|м}}!")
+        data = json.loads(self.catalog.read_text(encoding="utf-8"))
+        with (patch.object(assemble, "STORE", self.store), patch.object(assemble, "CATALOG", self.catalog),
+              patch.object(sys, "argv", ["assemble.py", "999"])):
+            for n, form in [(181, "минута"), (192, "минуты"), (194, "минуты"), (114, "минут"), (150, "минут")]:
+                with self.subTest(minutes=n):
+                    data["streams"][0]["duration"] = n * 60
+                    self.catalog.write_text(json.dumps(data), encoding="utf-8")
+                    assemble.main()
+                    page = (self.store / "book/1-transcripts/999.md").read_text(encoding="utf-8")
+                    self.assertIn(f", {n} {form}.", page)
+
+    def test_exact_public_mention(self):
+        table = {"test": {"name": "Alias", "forms": ["example"],
+                          "public_mentions": {"example": ["Example Film"]}}}
+        self.names.write_text(json.dumps(table), encoding="utf-8")
+        page = self.store / "draft.md"
+        with patch.object(check_names, "STORE", self.store):
+            for line, code in [("Example Film", 0), ("Example Films", 1),
+                               ("Example Film and Example", 1), ("Example", 1)]:
+                page.write_text(line, encoding="utf-8")
+                with self.subTest(line=line), self.assertRaises(SystemExit) as exc:
+                    check_names.main([page])
+                self.assertEqual(exc.exception.code, code)
+
+    def test_long_heading_in_preview(self):
+        title = "Заголовок из нескольких слов " * 4
+        for folder in ("1-transcripts", "2-konspekt"):
+            part = self.store / "book" / folder / "999.md"
+            part.parent.mkdir(parents=True)
+            part.write_text(f"# Глава\n\n## {title}\n\nТекст.\n", encoding="utf-8")
+        with patch.object(preview, "STORE", self.store), patch.object(sys, "argv", ["preview.py", "999", "--no-open"]):
+            preview.main()
+        page = (self.store / "preview/999.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('<a href="#'), 1)
 
 
 if __name__ == "__main__":

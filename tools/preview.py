@@ -32,7 +32,9 @@ addEventListener('scroll',()=>{pos[now]=scrollY;localStorage.setItem(key,JSON.st
 
 
 def render(path):
-    r = subprocess.run(["pandoc", "-f", "markdown+hard_line_breaks-smart", "-t", "html", str(path)], capture_output=True, text=True, encoding="utf-8", check=True)
+    # [TESTED: 2026-12-24 · 74 ссылки в 003, testcases/reports/2026-12-24_003.md]
+    # Не разрываем тег h2 перед id, иначе длинный заголовок выпадает из оглавления.
+    r = subprocess.run(["pandoc", "--wrap=none", "-f", "markdown+hard_line_breaks-smart", "-t", "html", str(path)], capture_output=True, text=True, encoding="utf-8", check=True)
     return re.sub(r"\[(\d\d:\d\d:\d\d)\]", r'<span class="t">\1</span>', r.stdout)
 
 

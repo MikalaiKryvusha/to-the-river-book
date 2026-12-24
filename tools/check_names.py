@@ -35,11 +35,17 @@ def main(targets):
             print(f"имя «{name}» дано {k} зрителям")
     # Склонения ловим по основе: к форме ника может прирасти окончание до трёх букв; отчества («Иван Васильевич») не ник.
     forms = {f: re.compile(rf"(?<![а-яёa-z]){re.escape(f)}(?!ич)[а-яё]{{0,3}}(?![а-яёa-z])", re.I) for v in table.values() for f in v["forms"]}
+    # [TESTED: 2026-12-24 · два совпадения в 003, testcases/reports/2026-12-24_003.md]
+    # Устойчивое имя персонажа может начинаться со слова из ника.
+    # Сверяем каждое совпадение отдельно. Другое упоминание в той же строке остаётся под проверкой.
+    mentions = {f: [re.compile(re.escape(s) + r"(?!\w)") for s in phrases if " " in s]
+                for v in table.values() for f, phrases in v.get("public_mentions", {}).items()}
     files = [p for t in targets for p in ([Path(t)] if Path(t).is_file() else sorted(Path(t).rglob("*.md")))]
     for p in files:
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for f, rx in forms.items():
-                if rx.search(line):
+                if any(not any(title.match(line, m.start()) for title in mentions.get(f, ()))
+                       for m in rx.finditer(line)):
                     bad += 1
                     print(f"{p.name}:{n}: настоящий ник «{f}»")
     print(f"файлов {len(files)}, зрителей в таблице {len(table)}, нарушений {bad}")
