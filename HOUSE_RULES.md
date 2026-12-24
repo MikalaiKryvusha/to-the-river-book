@@ -27,6 +27,8 @@ YouTube после большого числа запросов подряд п�
 
 ## 3. Машина
 
+Видеокарту делят несколько проектов. Перед любой работой на ней нужно взять замок: `node D:/work/ai_sandbox/_tools/machine-lock.mjs take --who to-the-river --what "…" --minutes N`, после работы отпустить его командой `release`. `tools/listen_all.py` делает это сам.
+
 Снято 2026-12-24.
 
 | Факт | Значение |
@@ -47,3 +49,7 @@ YouTube после большого числа запросов подряд п�
 | `python tools/build_catalog.py` | собирает каталог трансляций |
 | `python tools/download_audio.py [id …]` | скачивает звук на F, готовое пропускает |
 | `tools/transcribe.py --model …` | прослушивает звук одной моделью, команды запуска в начале файла |
+| `python tools/listen_all.py` | прослушивает всё скачанное тремя моделями, под общим замком машины |
+| `.venv/Scripts/python.exe tools/consensus.py [id …]` | сверяет прослушивания, помечает спорные места |
+| `.venv/Scripts/python.exe tools/compare.py <папка>` | считает согласие моделей на отрывках |
+| `python tools/upload_archive.py` | выгружает звук в приватный архив |

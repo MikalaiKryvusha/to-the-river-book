@@ -86,3 +86,12 @@
 **Result:** ✅ — the experience log is live and greppable.
 **Lesson:** capture lessons at the level of *approach* (what worked / what to avoid), not defect detail
 (that lives in `bugs/`); one short entry beats a long story.   → link: (none)
+
+### 2026-12-24 — first day of the project
+
+- **[sources] Re-uploads hide on unrelated channels.** A general Rutube search showed 60 stream numbers, one query per number showed 88. Channels are named like "Салаты с Ежевикой", so searching by channel finds nothing. `tools/fetch_sources.py` does the per-number search.
+- **[asr] A majority of models can be wrong together.** Three of four heard "удачный домик" for "дачный домик"; two of three heard "они пулемёты" for "а не пулемёты", which reverses the meaning. Never auto-replace by vote; mark every lone disagreement on a negation.
+- **[gpu] Killing a uv environment's `python.exe` leaves its child alive.** `timeout` and `Popen.kill` stop the launcher, the real interpreter keeps the video memory. Use `taskkill /F /T`.
+- **[gpu] Take the machine lock before the first GPU command, benchmarks included.** Without it four of our runs dropped another project's game below one frame per second.
+- **[vk] `yt-dlp -f worst` on VK picked a 1.5 GB file and then hung.** `hls-270` is small and has sound; `hls_fmp4-*` variants are video only.
+- **[shell] A pipe through `grep` or `tail` shows nothing when `timeout` kills the job.** Run long jobs in the background with `python -u` and read the output file.

@@ -1,6 +1,6 @@
 """Собирает каталог прямых трансляций Сергея: data/catalog/streams.json и streams.md.
 
-Вход: data/tmp/rutube_raw.json (tools/fetch_sources.py), data/tmp/telegram_raw.json и ручные записи MANUAL.
+Вход: data/tmp/rutube_raw.json и youtube_raw.json (tools/fetch_sources.py), telegram_raw.json и ручные записи MANUAL.
 Для каждого номера выбирается одна запись, остальные идут в duplicates и служат запасными.
 Запуск: python tools/build_catalog.py
 """
@@ -25,7 +25,6 @@ TELEGRAM_FIRST = 160
 TELEGRAM_ANCHORS = {166: "A92yv23z57I", 179: "R-JDfPfaHFI", 189: "XRR_SEX2Fqg", 200: "SseI8RYm24g"}
 MANUAL = [
     (207, None, "vk", True, 4679, "https://vkvideo.ru/video-243212096_456239036", "Новогодний Стрим. Как пережить расставание с девушкой. Стрим №207."),
-    (207, None, "youtube", True, 4679, "https://www.youtube.com/watch?v=VuCM23ygxh0", "Новогодний Стрим. Как пережить расставание с девушкой. Стрим №207."),
     (105, 1, "youtube", True, 1500, "https://www.youtube.com/watch?v=xIjKLlOVHQI", "Ловец Мыслей. Разговорный Стрим. Трансляция №105 (Часть 1)."),
     (209, None, "vk", False, 7744, "https://vk.com/video-182789325_456262267", "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №209"),
 ]
@@ -36,7 +35,7 @@ def parse_number(title):
     for key, n in CUT_TITLES.items():
         if key in title:
             return n
-    for rx in (r"№\s*(\d+)", r"\b(\d+)\s*я\s+трансляц", r"трансляция\s*(\d+)"):
+    for rx in (r"[№#]\s*(\d+)", r"\b(\d+)\s*я\s+трансляц", r"трансляция\s*(\d+)"):
         m = re.search(rx, title, re.I)
         if m:
             return int(m.group(1))
@@ -68,6 +67,10 @@ def telegram_dates():
 
 def main():
     rows = [dict(zip(("number", "part", "source", "official", "duration", "url", "title"), m), id=None, note="") for m in MANUAL]
+    for v in json.loads((RAW / "youtube_raw.json").read_text(encoding="utf-8")):
+        part = re.search(r"\(?Часть\s*(\d)", v["title"])
+        rows.append({"number": parse_number(v["title"]), "part": int(part.group(1)) if part else None, "source": "youtube", "official": True, "id": None,
+                     "duration": v["duration"], "url": f"https://www.youtube.com/watch?v={v['id']}", "title": clean(v["title"]), "note": ""})
     clips = 0
     for v in json.loads((RAW / "rutube_raw.json").read_text(encoding="utf-8")):
         if v["duration"] < MIN_STREAM_S or any(v["title"].endswith(s) for s in SKIP):

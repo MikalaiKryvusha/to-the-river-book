@@ -5,17 +5,21 @@
 Если основная ссылка не отвечает, пробует запасные из каталога.
 """
 import argparse, json, subprocess, sys, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from paths import AUDIO, CATALOG, DOWNLOAD, ROOT
 
 sys.stdout.reconfigure(encoding="utf-8")
 YTDLP = ROOT / ".venv/Scripts/yt-dlp.exe"
 TOLERANCE = 0.02  # допустимая нехватка длительности относительно каталога
+MAX_WAIT_S = 2400  # дольше одна загрузка идти не должна: площадка зависла
 
 
 def run(cmd):
-    return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:
+        return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=MAX_WAIT_S)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 1, "", f"превышено ожидание {MAX_WAIT_S} с")
 
 
 def seconds(path):
@@ -29,7 +33,7 @@ def fetch_one(url, s, work):
         p.unlink()
     # Видео нужно только как контейнер звука: сортировка выбирает самый маленький вариант.
     r = run([YTDLP, "--encoding", "utf-8", "--no-progress", "-N", "8", "--retries", "10", "--fragment-retries", "20", "--socket-timeout", "20",
-             "-f", "ba/b", "-S", "+res,+br", "-o", work / "src.%(ext)s", url])
+             "-f", "ba[protocol!*=dash]/b[acodec!=none]/b", "-S", "+res,+br", "-o", work / "src.%(ext)s", url])
     src = [p for p in work.glob("src.*") if p.suffix not in (".part", ".ytdl")]
     if r.returncode or not src:
         return None, (r.stderr or "").strip()[-200:]
@@ -71,7 +75,8 @@ def main():
         todo.sort(key=lambda s: a.ids.index(s["id"]))
     failed = 0
     with ThreadPoolExecutor(a.jobs) as pool:
-        for line in pool.map(fetch, todo):
+        for done in as_completed([pool.submit(fetch, s) for s in todo]):
+            line = done.result()
             failed += "ОШИБКА" in line
             print(line, flush=True)
     print(f"итого {len(todo)}, ошибок {failed}", flush=True)

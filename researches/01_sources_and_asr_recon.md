@@ -62,3 +62,15 @@ RTX 5070 Ti, 16 GB. `onnx-asr` 0.13 runs GigaAM-v4 and Parakeet with built-in VA
 Question of the owner: does the raw audio need processing before recognition? Two 2025-2026 preprints (arXiv 2512.17562, 2603.04710) report that denoising raised WER for Whisper and Parakeet in every condition they tested; older work (arXiv 2410.16712) is mixed. So the default is raw audio, and processing is adopted only if our own test shows a gain.
 
 First run, 10 minutes of #50, raw audio: GigaAM-v4 1288 words, Whisper 1282, 1199 words agree (93.1 %).
+
+Agreement between models, words per 100, raw audio (`tools/compare.py`):
+
+| Sample | GigaAM~Vosk | GigaAM~Whisper | GigaAM~T-one | Vosk~Whisper |
+|---|---|---|---|---|
+| #50, 10 min | 94.5 | 94.2 | 91.9 | 91.5 |
+| #1, 3 min | 87.8 | 89.6 | 87.3 | 84.1 |
+| #80, 3 min | 91.8 | 91.6 | 84.7 | 86.7 |
+
+GigaAM agrees with each of the others more than they agree with one another, so it is the base. T-one agrees least and is dropped. Parakeet did not load (ONNX Runtime refused its external weights in the Hugging Face cache) and was not pursued. Chosen: GigaAM-v4, Vosk, Whisper large-v3.
+
+Denoising (`afftdn`), agreement GigaAM~T-one, raw → denoised: #1 87.3 → 88.6, #80 84.7 → 87.4, #209 85.2 → 85.2, #50 91.9 → 91.1. Mixed and small on short samples, so recognition runs on raw audio; to be repeated on longer ones. Agreement is an indirect measure: there is no reference transcript yet.

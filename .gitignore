@@ -35,3 +35,6 @@ interviews/decisions/*.lock
 
 # Портрет голоса владельца: только локально, репозиторий публичный
 /AUTHOR_STYLOMETRY.md
+
+# Python
+__pycache__/
