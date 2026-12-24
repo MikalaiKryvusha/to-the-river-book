@@ -27,7 +27,7 @@ def scan(lines, words):
             if re.search(rf"(?<![а-яёa-z]){re.escape(w)}(?!ич)[а-яё]{{0,3}}(?![а-яёa-z])", l, re.I)]
 
 
-# [NOT-TESTED] Проверка применяется ко всему диапазону коммитов main.
+# [TESTED: 2026-12-24 · отправка d0b38e5, testcases/reports/2026-12-24_004.md]
 def outgoing():
     """Проверяем именно main, включая промежуточные коммиты и изменения при слиянии."""
     history = ["log", "-m", "--no-renames", "--no-color", "origin/main..main"]

@@ -74,7 +74,7 @@ def main(targets):
     # [TESTED: 2026-12-24 · два совпадения в 003, testcases/reports/2026-12-24_003.md]
     # Устойчивое имя персонажа может начинаться со слова из ника.
     # Сверяем каждое совпадение отдельно. Другое упоминание в той же строке остаётся под проверкой.
-    mentions = {f: [re.compile(re.escape(s) + r"(?!\w)") for s in phrases if " " in s]
+    mentions = {f: [re.compile(r"(?<!\w)" + re.escape(s) + r"(?!\w)") for s in phrases if " " in s]
                 for v in table.values() for f, phrases in v.get("public_mentions", {}).items()}
     files = [p for t in targets for p in ([Path(t)] if Path(t).is_file() else sorted(Path(t).rglob("*.md")))]
     if not files:
@@ -88,8 +88,14 @@ def main(targets):
             continue
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for f, rx in forms.items():
-                if any(not any(title.match(line, m.start()) for title in mentions.get(f, ()))
-                       for m in rx.finditer(line)):
+                if not rx.search(line):
+                    continue
+                # [TESTED: 2026-12-24 · 005, testcases/reports/2026-12-24_005.md]
+                # В полном имени совпасть может и фамилия. Скроем только проверенное сочетание.
+                rest = line
+                for title in mentions.get(f, ()):
+                    rest = title.sub(" ", rest)
+                if rx.search(rest):
                     bad += 1
                     print(f"{p.name}:{n}: настоящий ник «{f}»")
     print(f"файлов {len(files)}, зрителей в таблице {len(table)}, нарушений {bad}")

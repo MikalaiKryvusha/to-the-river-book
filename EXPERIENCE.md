@@ -80,6 +80,9 @@
 
 ## Entries
 
+- 2026-12-24 · #editing · An omitted song may be sung by the speaker, quoted or played from a recording. The same editorial rule applies in all three cases. Mechanized in `testcases/test_chapter_edit.py`, `test_recorded_song_and_quoted_song`.
+- 2026-12-24 · #asr · Overlapping messages read by a synthesized voice are sometimes absent from all transcripts. Compare against the audio when the speaker repeats a question or stops to listen. Observed in 003 at 02:13:55 and 02:18:29.
+
 - 2026-12-24 · #editing · Check the number of links against the headings. Pandoc wrapped a long opening tag in 003 and the contents list silently lost a chapter section. Mechanized in `testcases/test_chapter_edit.py`, `test_long_heading_in_preview`.
 - 2026-12-24 · #privacy · A word from a username can also be the title in a fictional character's name. Verify the transcript. Only the exact public phrase belongs in that form's private `public_mentions` list. Mechanized in `testcases/test_chapter_edit.py`, `test_exact_public_mention`. The public push checker has no exemptions.
 

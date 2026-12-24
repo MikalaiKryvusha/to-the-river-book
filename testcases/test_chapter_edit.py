@@ -53,6 +53,12 @@ class Editing(unittest.TestCase):
         self.assertEqual(check_fidelity.chapter(self.parts / "book2_1.md"),
                          "я видел реку а потом стемнело".split())
 
+    def test_recorded_song_and_quoted_song(self):
+        self.write("book1_1.md", "[00:00:00] Начало.\n[дальше звучит песня «Тест»]\n"
+                   "Середина.\n[дальше цитирует песню «Тест»]\n[дальше говорит автор]\nКонец.")
+        self.assertEqual(check_fidelity.chapter(self.parts / "book1_1.md"),
+                         ["начало", check_fidelity.OMITTED, "середина", check_fidelity.OMITTED, "конец"])
+
     def test_minutes_in_header(self):
         self.write("book2_1.md", "## Привет\nПривет, {{Тест|им|м}}!")
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
@@ -68,12 +74,13 @@ class Editing(unittest.TestCase):
 
     def test_exact_public_mention(self):
         table = {"test": {"name": "Alias", "forms": ["example"],
-                          "public_mentions": {"example": ["Example Film"]}}}
+                          "public_mentions": {"example": ["Example Film", "Public Example"]}}}
         self.names.write_text(json.dumps(table), encoding="utf-8")
         page = self.store / "draft.md"
         with patch.object(check_names, "STORE", self.store):
             for line, code in [("Example Film", 0), ("Example Films", 1),
-                               ("Example Film and Example", 1), ("Example", 1)]:
+                               ("Example Film and Example", 1), ("Example", 1),
+                               ("Public Example", 0), ("Public Example, Example", 1), ("NonPublic Example", 1)]:
                 page.write_text(line, encoding="utf-8")
                 with self.subTest(line=line), self.assertRaises(SystemExit) as exc:
                     check_names.main([page])

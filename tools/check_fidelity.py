@@ -47,7 +47,10 @@ def chapter(path):
         if re.match(r"^\*Зрител", line):  # пересказ редактора не в счёт, а прочитанный Сергеем вопрос в кавычках в счёт
             line = " ".join(re.findall(r"«(.*?)»", line))
         line = MARK.sub(r" \1 ", line)
-        line = re.sub(r"\[[^\]]*(?:не приводится|дальше (?:поёт|читает|приводит))[^\]]*\]", f" {OMITTED} ", line)
+        # [TESTED: 2026-12-24 · 006, testcases/reports/2026-12-24_006.md]
+        # Отрывок может звучать в записи или в устной цитате.
+        line = re.sub(r"\[[^\]]*(?:не приводится|дальше (?:поёт|читает|приводит|звучит песня|цитирует песню))[^\]]*\]",
+                      f" {OMITTED} ", line)
         line = re.sub(r"`[^`]*`|\*\*.*?\*\*|\[[^\]]*\]", " ", line)
         for k, piece in enumerate(line.split(OMITTED)):
             out += [OMITTED] * (k > 0) + words(piece)
