@@ -56,6 +56,7 @@ YouTube после большого числа запросов подряд п�
 | `python tools/listen_all.py` | прослушивает всё скачанное тремя моделями, под общим замком машины |
 | `.venv/Scripts/python.exe tools/consensus.py [id …]` | сверяет прослушивания, помечает спорные места |
 | `.venv/Scripts/python.exe tools/compare.py <папка>` | считает согласие моделей на отрывках |
+| `python tools/find_phrase.py "слово" ["слово"]` | ищет слова в прослушанных трансляциях, печатает адреса |
 | `python tools/upload_archive.py` | выгружает звук в приватный архив |
 | `python tools/check_swearing.py <книга 1> <книга 2>` | проверяет, что мат в книге 2 не потерян |
 | `python tools/check_names.py <папка>` | проверяет, что в книгах нет настоящих ников зрителей |
