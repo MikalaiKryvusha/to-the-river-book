@@ -13,7 +13,9 @@
 | `F:/ai_sandbox/to-the-river/` | the private repository `to-the-river-archive`: audio (Releases), raw ASR output, benchmarks, CUDA environment; paths in `tools/paths.py` | `tools/download_audio.py`, `tools/transcribe.py` |
 | `data/tmp/` | scratch and raw source listings; local only | `tools/fetch_sources.py` |
 | `tools/` | project scripts | |
-| `transcripts/`, `book/`, `ideas-map/`, `voice/` | created by phases 1-7, absent until then | previous layer |
+| `book/EDITING_GUIDE.md` | how an editor turns a checked transcript into books 1 and 2 | owner's rules in `HOUSE_RULES.md` |
+| `F:/ai_sandbox/to-the-river/consensus`, `edit`, `book`, `names.json` | checked transcripts, parts in work, assembled chapters, viewers' names; private | `tools/consensus.py`, `split_for_edit.py`, `assemble.py` |
+| `ideas-map/`, `voice/` | created by phases 5-7, absent until then | previous layer |
 | `.kaif/`, `.claude/`, `.agents/`, `.grok/`, `.cline/`, `.roo/` | KAIF and its mirrors; edit only `.kaif/skills-canonical/` | KAIF 2.11 |
 
 Entry points: `STATUS.md`, then `plans/01_EPIC_book.md`, then `HOUSE_RULES.md`.

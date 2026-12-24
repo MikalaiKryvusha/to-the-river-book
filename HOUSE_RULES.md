@@ -55,6 +55,9 @@ YouTube после большого числа запросов подряд п�
 | `tools/transcribe.py --model …` | прослушивает звук одной моделью, команды запуска в начале файла |
 | `python tools/listen_all.py` | прослушивает всё скачанное тремя моделями, под общим замком машины |
 | `.venv/Scripts/python.exe tools/consensus.py [id …]` | сверяет прослушивания, помечает спорные места |
+| `python tools/split_for_edit.py <id>` | режет сверенную трансляцию на части для редактора, пишет шкалу времени |
+| `.venv/Scripts/python.exe tools/check_fidelity.py <часть> <файл> --book 1` | проверяет, что редактор ничего не потерял и не придумал |
+| `.venv/Scripts/python.exe tools/assemble.py <id>` | собирает главы книг 1 и 2, подставляет выдуманные имена |
 | `.venv/Scripts/python.exe tools/compare.py <папка>` | считает согласие моделей на отрывках |
 | `python tools/find_phrase.py "слово" ["слово"]` | ищет слова в прослушанных трансляциях, печатает адреса |
 | `python tools/upload_archive.py` | выгружает звук в приватный архив |

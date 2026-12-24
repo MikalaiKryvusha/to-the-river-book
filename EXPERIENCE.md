@@ -95,3 +95,6 @@
 - **[gpu] Take the machine lock before the first GPU command, benchmarks included.** Without it four of our runs dropped another project's game below one frame per second.
 - **[vk] `yt-dlp -f worst` on VK picked a 1.5 GB file and then hung.** `hls-270` is small and has sound; `hls_fmp4-*` variants are video only.
 - **[shell] A pipe through `grep` or `tail` shows nothing when `timeout` kills the job.** Run long jobs in the background with `python -u` and read the output file.
+- **[asr] GigaAM through onnx-asr gives only word starts.** Taking the next start as the end erases every pause, and 150 minutes became ten paragraphs. `tools/consensus.py` caps the word length instead.
+- **[agent] A background task dies at two hours.** The recognition queue stood idle from 06:27 to 10:04 because its end was not noticed. The queue now ends by itself and must be started again while anything is left.
+- **[editing] The fidelity check pays for itself.** On the first part it caught «мне три года было» written for «меня в три года, правда, брали».

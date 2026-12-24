@@ -20,6 +20,7 @@ SPARE_MIN = 5          # запас на загрузку модели
 WAIT_S = 60            # как часто проверяем занятый замок и новые записи
 GIVE_WAY_S = 20        # пауза между порциями, чтобы замок мог взять другой проект
 IDLE_LIMIT_S = 3600    # столько ждём новых записей, прежде чем закончить
+SESSION_MIN = 112      # фоновая задача агента живёт до двух часов: заканчиваем сами, чтобы порцию не оборвали на середине
 
 
 def lock(action, *args):
@@ -29,7 +30,7 @@ def lock(action, *args):
 def main():
     streams = {s["id"]: s["duration"] for s in json.loads(CATALOG.read_text(encoding="utf-8"))["streams"]}
     done = lambda m, i: (ASR / m / f"{i}.json").exists()
-    idle, failed = 0, set()
+    idle, failed, started = 0, set(), time.time()
     while True:
         work = None
         ready = [p.stem for p in sorted(AUDIO.iterdir()) if p.is_file()]
@@ -52,6 +53,9 @@ def main():
             time.sleep(WAIT_S)
             continue
         idle, (model, todo, py, minutes) = 0, work
+        if (time.time() - started) / 60 + minutes > SESSION_MIN:
+            print("время вышло, осталось прослушать:", {m: sum(not done(m, i) for i in ready) for m, _, _ in MODELS}, flush=True)
+            return
         if not lock("take", "--what", f"speech recognition, {model}, {len(todo)} files", "--minutes", str(minutes)):
             time.sleep(WAIT_S)
             continue
