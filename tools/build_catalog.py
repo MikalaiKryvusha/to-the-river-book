@@ -100,6 +100,7 @@ def main():
         notes[sid] = max((x["note"] for x in g), key=len)
     have = {s["number"] for s in streams if s["number"]}
     missing = [n for n in range(1, LAST_KNOWN + 1) if n not in have]
+    before = {s["id"]: s["official"] for s in json.loads(CATALOG.read_text(encoding="utf-8"))["streams"]} if CATALOG.exists() else {}
     CATALOG.parent.mkdir(parents=True, exist_ok=True)
     CATALOG.write_text(json.dumps({"streams": streams, "missing": missing, "dates": {str(k): v for k, v in sorted(dates.items())}},
                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -112,6 +113,9 @@ def main():
     md += ["", f"## Каких номеров не хватает: {len(missing)}", "", ", ".join(f"{n} ({dates[n]})" if n in dates else str(n) for n in missing)]
     CATALOG.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"записей {len(streams)}, номеров {len(have)}, часов {hours:.1f}, не хватает {len(missing)}, нарезок пропущено {clips}")
+    # Сергей перезаливает архив: сразу видно, что появилось и что теперь можно взять из официального источника.
+    print("новые записи:", [s["id"] for s in streams if s["id"] not in before] or "нет")
+    print("появились официально:", [s["id"] for s in streams if s["official"] and not before.get(s["id"], False)] or "нет")
     print("не разобрано:", unknown)
     print("одинаковый номер, разная длина:", odd)
 
