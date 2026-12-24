@@ -1,6 +1,6 @@
-"""Проверяет, что в книгах нет настоящих имён и ников зрителей.
+"""Сверяет оригиналы в приватной книге 1 и проверяет замену имён в остальных книгах.
 
-Правило владельца от 2026-12-24: зритель называется «Зритель», а там, где Сергей к нему обращается, получает выдуманное имя.
+В книге 1 остаются имена, которые произнёс Сергей. В конспекте каждому зрителю соответствует псевдоним.
 Таблица соответствий лежит только в приватном архиве: <STORE>/names.json. Один зритель носит одно имя во всех трансляциях.
 Запуск: python tools/check_names.py <файл или папка> [...]. Код 1, если найден настоящий ник или одно имя дано двум зрителям.
 """
@@ -26,6 +26,42 @@ def bad_mark_line(text):
                 return number
 
 
+# [TESTED: 2026-12-24 · главы 001–004, testcases/reports/2026-12-24_004.md]
+def original_name(mark, row):
+    """В именительном падеже берём саму метку. Остальные формы сверяет редактор по записи."""
+    nick, case, _ = mark.groups()
+    if case == "им":
+        return nick.strip().removesuffix("*")
+    form = row.get("original_cases", {}).get(case)
+    if not form:
+        raise ValueError(f"в names.json нужна исходная форма для «{nick}», падеж {case}")
+    return form
+
+
+def original_matches(path, table):
+    """Проверяем все вхождения в порядке редакторских частей, в том числе повторы и оговорки."""
+    parts = STORE / "edit" / path.stem
+    sources = list(parts.glob("part_*.md"))
+    if not sources:
+        return False
+    lookup = {k.lower().replace("ё", "е"): v for k, v in table.items()}
+    blocks = []
+    for i in range(1, len(sources) + 1):
+        src = parts / f"book1_{i}.md"
+        if not src.is_file():
+            return False
+        block = src.read_text(encoding="utf-8").strip()
+        if bad_mark_line(block):
+            return False
+        try:
+            blocks.append(MARK.sub(lambda m: original_name(m, lookup[m[1].strip().lower().replace("ё", "е")]), block))
+        except (KeyError, ValueError):
+            return False
+    page = path.read_text(encoding="utf-8").split("\n\n", 2)
+    return (len(page) == 3 and "Только для приватного архива." in page[1]
+            and page[2].strip() == "\n\n".join(blocks))
+
+
 def main(targets):
     table = json.loads((STORE / "names.json").read_text(encoding="utf-8"))
     bad = 0
@@ -41,7 +77,15 @@ def main(targets):
     mentions = {f: [re.compile(re.escape(s) + r"(?!\w)") for s in phrases if " " in s]
                 for v in table.values() for f, phrases in v.get("public_mentions", {}).items()}
     files = [p for t in targets for p in ([Path(t)] if Path(t).is_file() else sorted(Path(t).rglob("*.md")))]
+    if not files:
+        sys.exit("нет файлов для проверки")
+    raw_folder = (STORE / "book/1-transcripts").resolve()
     for p in files:
+        if p.resolve().parent == raw_folder:
+            if not original_matches(p, table):
+                bad += 1
+                print(f"{p.name}: книга 1 не совпадает с исходными частями и формами имён")
+            continue
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for f, rx in forms.items():
                 if any(not any(title.match(line, m.start()) for title in mentions.get(f, ()))

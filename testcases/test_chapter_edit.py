@@ -1,5 +1,6 @@
 """Проверки на вымышленных примерах без слов из закрытого архива."""
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,6 +13,7 @@ import check_fidelity
 import check_names
 import check_part
 import preview
+import push_public
 
 
 class Editing(unittest.TestCase):
@@ -87,6 +89,63 @@ class Editing(unittest.TestCase):
             preview.main()
         page = (self.store / "preview/999.html").read_text(encoding="utf-8")
         self.assertEqual(page.count('<a href="#'), 1)
+
+    def test_private_original_and_public_alias(self):
+        table = {"Тест*": {"name": "Псевдоним", "seen": [], "forms": ["тест"],
+                           "original_cases": {"дат": "Тесту"}, "cases": {"дат": "Псевдониму"}}}
+        self.names.write_text(json.dumps(table), encoding="utf-8")
+        for b in (1, 2):
+            self.write(f"book{b}_1.md", "[00:00:00] Привет {{Тест*|дат|м}}!")
+        with (patch.object(assemble, "STORE", self.store), patch.object(check_names, "STORE", self.store),
+              patch.object(assemble, "CATALOG", self.catalog), patch.object(sys, "argv", ["assemble.py", "999"])):
+            assemble.main()
+            book = self.store / "book"
+            first = book / "1-transcripts/999.md"
+            second = book / "2-konspekt/999.md"
+            original = first.read_text(encoding="utf-8")
+            alias = second.read_text(encoding="utf-8")
+            self.assertIn("Привет Тесту!", original)
+            self.assertIn("Привет Псевдониму!", alias)
+            for path, body, code in [(first, original, 0), (first, original.replace("Тесту", "Псевдониму"), 1),
+                                     (first, original, 0), (second, alias.replace("Псевдониму", "Тесту"), 1)]:
+                path.write_text(body, encoding="utf-8")
+                with self.assertRaises(SystemExit) as exc:
+                    check_names.main([book])
+                self.assertEqual(exc.exception.code, code)
+
+    def test_output_must_be_private(self):
+        self.write("book2_1.md", "## Глава\nТекст.")
+        with (tempfile.TemporaryDirectory() as other, patch.object(assemble, "STORE", self.store),
+              patch.object(assemble, "CATALOG", self.catalog),
+              patch.object(sys, "argv", ["assemble.py", "999", "--out", other])):
+            with self.assertRaises(SystemExit):
+                assemble.main()
+            self.assertFalse(list(Path(other).iterdir()))
+
+    def test_public_history(self):
+        # Имитация публикации только в режиме --dry, без удалённого сервера.
+        def git(*args):
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                            "-c", "commit.gpgsign=false", *args], cwd=self.store, check=True, capture_output=True)
+
+        git("init", "-b", "main")
+        git("commit", "--allow-empty", "-m", "baseline")
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+        with (patch.object(push_public, "ROOT", self.store), patch.object(push_public, "STORE", self.store),
+              patch.object(sys, "argv", ["push_public.py", "--dry"])):
+            push_public.main()
+            for name in ("book/1-transcripts/999.md", "renamed.md", "preview/999.html", "archive/names.json"):
+                with self.subTest(name=name):
+                    git("update-ref", "refs/remotes/origin/main", "HEAD")
+                    p = self.store / name
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text("# Трансляция №999.\n" if name == "renamed.md" else "data", encoding="utf-8")
+                    git("add", name)
+                    git("commit", "-m", "add")
+                    git("rm", name)
+                    git("commit", "-m", "remove")
+                    with self.assertRaises(SystemExit):
+                        push_public.main()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-"""Собирает главу книги 1 и главу книги 2 из отредактированных частей и подставляет выдуманные имена.
+"""Собирает две главы в приватном архиве. В книге 1 сохраняет оригинальные имена.
 
-Метка редактора {{ник|падеж|род}} превращается в имя из таблицы <STORE>/names.json. Новому нику имя выдаётся само
+В книге 2 метка {{ник|падеж|род}} превращается в имя из таблицы <STORE>/names.json. Новому нику имя выдаётся само
 и записывается в таблицу, поэтому один зритель носит одно имя во всех трансляциях.
 Запуск: .venv/Scripts/python.exe tools/assemble.py 001 [--out папка]
 Результат: <out>/1-transcripts/001.md и <out>/2-konspekt/001.md. По умолчанию out — приватный архив.
@@ -11,7 +11,7 @@ from pathlib import Path
 import pymorphy3
 
 from paths import CATALOG, STORE
-from check_names import MARK, bad_mark_line
+from check_names import MARK, bad_mark_line, original_name
 
 sys.stdout.reconfigure(encoding="utf-8")
 CASES = {"им": "nomn", "род": "gent", "дат": "datv", "вин": "accs", "тв": "ablt", "пр": "loct"}
@@ -41,13 +41,18 @@ def main():
     ap.add_argument("id")
     ap.add_argument("--out", type=Path, default=STORE / "book")
     a = ap.parse_args()
+    # [TESTED: 2026-12-24 · главы 001–004, testcases/reports/2026-12-24_004.md]
+    # Ограничение касается и --out, и перенаправления папки через junction.
+    for folder in ("1-transcripts", "2-konspekt"):
+        if not (a.out / folder / f"{a.id}.md").resolve().is_relative_to(STORE.resolve()):
+            sys.exit("обе книги можно собирать только в приватном архиве")
     names_path = STORE / "names.json"
     table = json.loads(names_path.read_text(encoding="utf-8"))
     by_nick = {k.lower().replace("ё", "е"): v for k, v in table.items()}
     stream = next(s for s in json.loads(CATALOG.read_text(encoding="utf-8"))["streams"] if s["id"] == a.id)
     new = []
 
-    def name_for(m):
+    def name_for(m, book):
         nick, case, gender = (x.strip() for x in m.groups())
         key = nick.lower().replace("ё", "е")
         if key not in by_nick:
@@ -62,6 +67,8 @@ def main():
         row = by_nick[key]
         if a.id not in row["seen"]:
             row["seen"].append(a.id)
+        if book == 1:
+            return original_name(m, row)
         if "cases" in row:  # имя с фамилией или ласковая форма: падежи записаны в таблице
             return row["cases"][case]
         if row.get("asis") and case == "им":
@@ -90,14 +97,18 @@ def main():
                 sys.exit(f"{part.name}:{line}: ошибка в метке имени или остатки входной разметки")
             blocks.append(block.strip())
         chapters.append((book, folder, "\n\n".join(blocks)))
-    for book, folder, chapter in chapters:
-        text = MARK.sub(name_for, chapter)
+    # До записи проверяем и падежи оригиналов, и все псевдонимы.
+    try:
+        ready = [(b, folder, MARK.sub(lambda m: name_for(m, b), chapter)) for b, folder, chapter in chapters]
+    except ValueError as exc:
+        sys.exit(str(exc))
+    for book, folder, text in ready:
         head = f"# Трансляция №{stream['number']}.{date}\n\n"
         if book == 1:
             # [TESTED: 2026-12-24 · заголовок 002, testcases/reports/2026-12-24_marks.md]
             minutes = round(stream["duration"] / 60)
             unit = morph.parse("минута")[0].make_agree_with_number(minutes).word
-            head += f"> Источник: [запись трансляции]({stream['url']}), {minutes} {unit}. Время в скобках отсчитывается от начала записи. Имена зрителей и частных людей вымышленные.\n\n"
+            head += f"> Источник: [запись трансляции]({stream['url']}), {minutes} {unit}. Время в скобках отсчитывается от начала записи. Имена и ники сохранены по записи. Только для приватного архива.\n\n"
         dst = a.out / folder / f"{a.id}.md"
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(head + text + "\n", encoding="utf-8", newline="\n")

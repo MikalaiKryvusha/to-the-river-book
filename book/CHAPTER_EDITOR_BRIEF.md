@@ -1,6 +1,6 @@
 # Chapter editor brief: the template
 
-Copy everything below the line into the Agent prompt. Replace `<ID>` with the stream id, `<A>` and `<B>` with the two part numbers. The first line must stay `[chapter editor]`: it frees the helper from the canon read (`HOUSE_RULES.md`, rule 13). Two parts per helper, all helpers of one chapter in one message.
+Copy everything below the line into the Agent prompt. Replace `<ID>` with the stream id, `<A>` and `<B>` with the two part numbers. The first line must stay `[chapter editor]`: it frees the helper from the canon read (`HOUSE_RULES.md`, rule 13). Assign two parts per task to one helper at a time. For an odd total, omit B on the last task.
 
 ---
 [chapter editor] Edit stream <ID>, parts <A> and <B>

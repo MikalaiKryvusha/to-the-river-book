@@ -22,3 +22,4 @@ audio -> three ASR transcripts -> consensus -> book 1 -> book 2
 2. Every thought in books 2-4 has an address. No address means the thought is removed or found.
 3. The models listen independently: no model sees another model's text.
 4. Viewers' words and Sergei's words are never mixed: a question read aloud is marked as a question.
+5. Both sets of edited parts contain original-name marks. Book 1 resolves the original name and stays in the private archive. Book 2 resolves the pseudonym. The shared reading preview includes book 1 and stays private.
