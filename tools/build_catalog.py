@@ -88,13 +88,19 @@ def main():
         else:
             unknown.append(r["title"])
     dates = {**telegram_dates(), **DATES}
+    spoken_path = CATALOG.parent / "spoken_dates.json"  # даты со слов Сергея, tools/date_streams.py
+    spoken = json.loads(spoken_path.read_text(encoding="utf-8")) if spoken_path.exists() else {}
+    for sid, d in spoken.items():
+        n = groups[sid][0]["number"] if sid in groups else None
+        if n in dates and dates[n] != d:
+            print(f"дата {sid} расходится: Сергей назвал {d}, раньше считали {dates[n]}")
     streams, odd, notes = [], [], {}
     for sid in sorted(groups):
         # Официальный источник важнее; потом самая полная запись; URL держит порядок постоянным.
         g = sorted(groups[sid], key=lambda r: (not r["official"], -r["duration"], r["url"]))
         best = g[0]
         odd += [(sid, best["duration"], x["duration"]) for x in g[1:] if abs(x["duration"] - best["duration"]) > SAME_S]
-        streams.append({"id": sid, "number": best["number"], "part": best["part"], "date": dates.get(best["number"]), "duration": best["duration"],
+        streams.append({"id": sid, "number": best["number"], "part": best["part"], "date": spoken.get(sid) or dates.get(best["number"]), "duration": best["duration"],
                         "official": best["official"], "source": best["source"], "url": best["url"],
                         "title": max((x["title"] for x in g), key=len), "duplicates": [x["url"] for x in g[1:]]})
         notes[sid] = max((x["note"] for x in g), key=len)

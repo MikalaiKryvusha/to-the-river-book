@@ -51,6 +51,9 @@ YouTube после большого числа запросов подряд п�
 |---|---|
 | `python tools/fetch_sources.py` | ищет записи на Rutube по каждому номеру |
 | `python tools/build_catalog.py` | собирает каталог трансляций |
+| `python tools/date_streams.py` | датирует трансляции по словам Сергея |
+| `python tools/spoken_numbers.py [id …]` | показывает, как Сергей сам называет номер и дату |
+| `python tools/fetch_clips.py` | качает ролики «Лучшие моменты» для портрета |
 | `python tools/download_audio.py [id …]` | скачивает звук на F, готовое пропускает |
 | `tools/transcribe.py --model …` | прослушивает звук одной моделью, команды запуска в начале файла |
 | `python tools/listen_all.py` | прослушивает всё скачанное тремя моделями, под общим замком машины |

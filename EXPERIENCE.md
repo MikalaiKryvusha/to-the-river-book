@@ -98,3 +98,4 @@
 - **[asr] GigaAM through onnx-asr gives only word starts.** Taking the next start as the end erases every pause, and 150 minutes became ten paragraphs. `tools/consensus.py` caps the word length instead.
 - **[agent] A background task dies at two hours.** The recognition queue stood idle from 06:27 to 10:04 because its end was not noticed. The queue now ends by itself and must be started again while anything is left.
 - **[editing] The fidelity check pays for itself.** On the first part it caught «мне три года было» written for «меня в три года, правда, брали».
+- **[sources] A YouTube playlist listing without a language gives 100 items and translated titles.** With `--extractor-args "youtube:lang=ru"` and a fresh yt-dlp the same playlist gave 165 items with the original titles.
