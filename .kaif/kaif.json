@@ -1,0 +1,19 @@
+{
+  "framework": "KAIF",
+  "version": "2.11",
+  "released": "2026-12-10",
+  "origin": "https://github.com/MikalaiKryvusha/KAIF",
+  "tracking": "origin",
+  "sphere": "literature",
+  "agents": [
+    "claude-code",
+    "codex",
+    "grok-build",
+    "cline",
+    "zoo-code"
+  ],
+  "language": "ru",
+  "canonArtifacts": [],
+  "build": "e2c286748a1f",
+  "projectName": "to-the-river-book"
+}

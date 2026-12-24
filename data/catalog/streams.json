@@ -1,0 +1,1378 @@
+{
+ "streams": [
+  {
+   "id": "001",
+   "number": 1,
+   "part": null,
+   "date": "2018-12-18",
+   "duration": 8982,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/547dd7962126943c9a0ad1149885ff87/",
+   "title": "Разговорный стрим. Серж Дур-Дачник. Первая прямая трансляция.",
+   "duplicates": [
+    "https://rutube.ru/video/b2633b7615b73370c207fd2fbdf3991f/"
+   ]
+  },
+  {
+   "id": "002",
+   "number": 2,
+   "part": null,
+   "date": null,
+   "duration": 11669,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/aa58ab40a6f1b33fabf9c744a9983da8/",
+   "title": "Вторая Прямая трансляция. Разговор о лотереях. Ответы на вопросы.",
+   "duplicates": [
+    "https://rutube.ru/video/d918797053bc6e8451db562a25a5b0dd/"
+   ]
+  },
+  {
+   "id": "003",
+   "number": 3,
+   "part": null,
+   "date": null,
+   "duration": 11540,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/d039d6b02ff1b2e6f3e71179e60de039/",
+   "title": "Разговорный Стрим. Третья Прямая трансляция. Ответы на вопросы.",
+   "duplicates": []
+  },
+  {
+   "id": "004",
+   "number": 4,
+   "part": null,
+   "date": null,
+   "duration": 10108,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/17f5534fadaae4852eb77c50e031b0a6/",
+   "title": "Душевный Разговорный Стрим. Четвертая Прямая трансляция.",
+   "duplicates": []
+  },
+  {
+   "id": "005",
+   "number": 5,
+   "part": null,
+   "date": null,
+   "duration": 10832,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/14ead2f1575baa3f8139c4b56d2b553e/",
+   "title": "Душевный Предновогодний Стрим. Пятая Прямая трансляция.",
+   "duplicates": []
+  },
+  {
+   "id": "006",
+   "number": 6,
+   "part": null,
+   "date": null,
+   "duration": 10207,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/c004985e005d4f92f294b686ca6dcc1e/",
+   "title": "Душевный Разговорный Стрим. Шестая Прямая трансляция.",
+   "duplicates": [
+    "https://rutube.ru/video/ef61e1d4775ea679a702c9937ae23f0e/"
+   ]
+  },
+  {
+   "id": "007",
+   "number": 7,
+   "part": null,
+   "date": null,
+   "duration": 10350,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/12baf2af5068c653823fcf149b941cb1/",
+   "title": "НОВОГОДНИЙ Разговорный Стрим. Седьмая Прямая трансляция.",
+   "duplicates": []
+  },
+  {
+   "id": "008",
+   "number": 8,
+   "part": null,
+   "date": null,
+   "duration": 11473,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/1b1eddd1844131d4736d759c341253d3/",
+   "title": "Душевный Разговорный Стрим. Восьмая Прямая трансляция.",
+   "duplicates": [
+    "https://rutube.ru/video/cc22fbc42aa6fe03678fe1f12029b402/"
+   ]
+  },
+  {
+   "id": "009",
+   "number": 9,
+   "part": null,
+   "date": null,
+   "duration": 11050,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/58f0d3a0d82c87cd1e5838ddf098fac9/",
+   "title": "Душевный Разговорный Стрим. Девятая Прямая трансляция.",
+   "duplicates": []
+  },
+  {
+   "id": "010",
+   "number": 10,
+   "part": null,
+   "date": null,
+   "duration": 10980,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/826549368e28b5c10b579931c0d0ad3c/",
+   "title": "Душевный Разговорный Стрим. Десятая Прямая трансляция.",
+   "duplicates": [
+    "https://rutube.ru/video/d2e7a922f2325e3de89bfe17aab1df6d/",
+    "https://rutube.ru/video/db17c1eccf88928959cc60f76d420095/"
+   ]
+  },
+  {
+   "id": "011",
+   "number": 11,
+   "part": null,
+   "date": null,
+   "duration": 11401,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/070cd119e7169911bd590321edb1c46f/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №11",
+   "duplicates": [
+    "https://rutube.ru/video/5de4b4205658e4fa0c62f065c60578d0/"
+   ]
+  },
+  {
+   "id": "012",
+   "number": 12,
+   "part": null,
+   "date": null,
+   "duration": 11402,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/850a0b0fe3e864ed10bfff293b3a389b/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №12",
+   "duplicates": []
+  },
+  {
+   "id": "013",
+   "number": 13,
+   "part": null,
+   "date": null,
+   "duration": 11624,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/1f126f60e586d0927a103f58093e65e1/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №13",
+   "duplicates": []
+  },
+  {
+   "id": "014",
+   "number": 14,
+   "part": null,
+   "date": null,
+   "duration": 11574,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/6956b8dcd5fd7a540c3cce6d3e476cc5/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №14",
+   "duplicates": [
+    "https://rutube.ru/video/dfc5952513283dd305b24c5351c3eb5a/"
+   ]
+  },
+  {
+   "id": "015",
+   "number": 15,
+   "part": null,
+   "date": null,
+   "duration": 11819,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/22338ad6542be564498d80d20551a596/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №15. Пирамида Маслоу",
+   "duplicates": [
+    "https://rutube.ru/video/ed150e64e8ee7c39477fa0a824330aa4/"
+   ]
+  },
+  {
+   "id": "016",
+   "number": 16,
+   "part": null,
+   "date": null,
+   "duration": 11646,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/854c27cfd60117d7f183abfea320ce77/",
+   "title": "Душевный Разговорный Стрим. Прямая трансляция №16. Полезные Книги.",
+   "duplicates": []
+  },
+  {
+   "id": "018",
+   "number": 18,
+   "part": null,
+   "date": null,
+   "duration": 11745,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/e599af3fefd36ff5deaa4e6ae5275277/",
+   "title": "Разговорный Стрим. Прямая трансляция №18",
+   "duplicates": []
+  },
+  {
+   "id": "019",
+   "number": 19,
+   "part": null,
+   "date": null,
+   "duration": 12048,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/7e19bb37a9dff3d412fea0b42164007a/",
+   "title": "Разговорный Стрим. Прямая трансляция №19",
+   "duplicates": [
+    "https://rutube.ru/video/f5aef893630d077046ddd8729e5d9f2d/"
+   ]
+  },
+  {
+   "id": "020",
+   "number": 20,
+   "part": null,
+   "date": null,
+   "duration": 11318,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/a14bdff95097eb6af7224fccbeb2965e/",
+   "title": "Знакомство с девушками. Домашние тренировки, травмы. Трансляция №20",
+   "duplicates": [
+    "https://rutube.ru/video/2d44a893646ea30c6b6170fc81c20bca/"
+   ]
+  },
+  {
+   "id": "021",
+   "number": 21,
+   "part": null,
+   "date": null,
+   "duration": 12211,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/303a43ef1b715a5089f536c8fc7caf85/",
+   "title": "Информативный стрим. Ответы на самые частые вопросы. Трансляция №21",
+   "duplicates": [
+    "https://rutube.ru/video/70c1c8bb2db20d3c90f2aeb1d166b9fb/"
+   ]
+  },
+  {
+   "id": "022",
+   "number": 22,
+   "part": null,
+   "date": null,
+   "duration": 11383,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/1d9d4e81c82300abe61b84575de52c24/",
+   "title": "Разговорный Стрим. Прямая трансляция №22. Число 7.",
+   "duplicates": [
+    "https://rutube.ru/video/c453c2af82670836ec0308e5382e5296/"
+   ]
+  },
+  {
+   "id": "023",
+   "number": 23,
+   "part": null,
+   "date": null,
+   "duration": 11988,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/578420a6604e9c9e0a1e41da378cb82f/",
+   "title": "О Рептилоидах и Биологии. Деньги. Любовь. Прямая трансляция №23",
+   "duplicates": [
+    "https://rutube.ru/video/a6266f30e2762855cfde724b9d08ec7b/",
+    "https://rutube.ru/video/bbe8beeaaa9192b7d73e60fe9d94f252/"
+   ]
+  },
+  {
+   "id": "024",
+   "number": 24,
+   "part": null,
+   "date": null,
+   "duration": 11962,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/18efeb73c2f81c398fe058ace888888b/",
+   "title": "Разговорный Стрим. Прямая трансляция №24. Число 8.",
+   "duplicates": [
+    "https://rutube.ru/video/bf19d924d345db03f084732b1025e788/"
+   ]
+  },
+  {
+   "id": "025",
+   "number": 25,
+   "part": null,
+   "date": null,
+   "duration": 11886,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/c76ee93176ab1ada26a12f9a9708d1d1/",
+   "title": "Разговорный Стрим. Прямая трансляция №25",
+   "duplicates": [
+    "https://rutube.ru/video/c96525279e9cb70088b1c066febb2f15/"
+   ]
+  },
+  {
+   "id": "026-1",
+   "number": 26,
+   "part": 1,
+   "date": null,
+   "duration": 3884,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/b0501f483522abaf395351b032a84ff6/",
+   "title": "Разговорный Стрим. Прямая трансляция №26(Часть1)",
+   "duplicates": []
+  },
+  {
+   "id": "026-2",
+   "number": 26,
+   "part": 2,
+   "date": null,
+   "duration": 8534,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/5c5c1c8f8688393d777b2ea530c0c632/",
+   "title": "Разговорный Стрим. Прямая трансляция №26(Часть2)",
+   "duplicates": [
+    "https://rutube.ru/video/97d8efcf089c4bf3ed9f4271d323faf0/"
+   ]
+  },
+  {
+   "id": "027",
+   "number": 27,
+   "part": null,
+   "date": null,
+   "duration": 11912,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/8dd020634700ae793556b05e88ebec6a/",
+   "title": "Карма. Хаос. Судьба. Горизонт событий.Прямая трансляция №27",
+   "duplicates": [
+    "https://rutube.ru/video/fb7bdcd173e33465da5bc147122fecef/"
+   ]
+  },
+  {
+   "id": "028",
+   "number": 28,
+   "part": null,
+   "date": null,
+   "duration": 11308,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/d78e0887c8f63410708755a0d6c41bec/",
+   "title": "О тренировках, упражнения, питание. Любовь, Свобода. Трансляция №28",
+   "duplicates": []
+  },
+  {
+   "id": "029",
+   "number": 29,
+   "part": null,
+   "date": null,
+   "duration": 11324,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/141e3ff984281d7895fb4f9f0c94bc87/",
+   "title": "Разговорный Стрим Прямая трансляция 29",
+   "duplicates": []
+  },
+  {
+   "id": "030",
+   "number": 30,
+   "part": null,
+   "date": null,
+   "duration": 10710,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/7d7d3218854109922c12ed3a99694976/",
+   "title": "Разговорный Стрим. Прямая трансляция №30",
+   "duplicates": []
+  },
+  {
+   "id": "032",
+   "number": 32,
+   "part": null,
+   "date": null,
+   "duration": 7808,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/39a9851b4e1d7614a137eef36cc6d0ba/",
+   "title": "Поздравление Женщин с 8 Марта. Стихи. Прямая трансляция №32",
+   "duplicates": [
+    "https://rutube.ru/video/534db9a081eb46808f8960e1e020633a/"
+   ]
+  },
+  {
+   "id": "034",
+   "number": 34,
+   "part": null,
+   "date": null,
+   "duration": 10265,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/8224b729473db903badfa87573e2045c/",
+   "title": "Эгрегоры Выживание человечества Разговорный Стрим Трансляция 34",
+   "duplicates": []
+  },
+  {
+   "id": "035",
+   "number": 35,
+   "part": null,
+   "date": null,
+   "duration": 12030,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/9467bd0a0144f93f8b74849d0b87b533/",
+   "title": "Любовь. Мотивация. Философия. Разговорный Стрим. Трансляция №35",
+   "duplicates": [
+    "https://rutube.ru/video/f708a9b53d658293e90261be14894662/"
+   ]
+  },
+  {
+   "id": "036",
+   "number": 36,
+   "part": null,
+   "date": null,
+   "duration": 12160,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/19eb67747b7992c2dc93f8adedc1f87a/",
+   "title": "Контроль ярости и агрессии. Ответы на вопросы. Стрим. Трансляция №36",
+   "duplicates": [
+    "https://rutube.ru/video/7385ccd07b466d6e5505f240141c0517/",
+    "https://rutube.ru/video/ebaa9fb2781282d86912d3512e57cd29/"
+   ]
+  },
+  {
+   "id": "037",
+   "number": 37,
+   "part": null,
+   "date": null,
+   "duration": 11622,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/38917ae4f5c508c15ae957d1b1eb59ac/",
+   "title": "Какого мужчину выберет женщина? Про любовь. Стрим. Трансляция №37",
+   "duplicates": [
+    "https://rutube.ru/video/e18b76d7e28e89b0e0626d8cefb2319b/",
+    "https://rutube.ru/video/f2a9e71b7a5e25f89bb24ceb5da0482b/"
+   ]
+  },
+  {
+   "id": "038",
+   "number": 38,
+   "part": null,
+   "date": null,
+   "duration": 11370,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/1461a0e89cd4132a9be2f514d7b83534/",
+   "title": "Философия денег Благотворительность Деятельность Трансляция 38",
+   "duplicates": [
+    "https://rutube.ru/video/2242320704ccae41982d0a64338745fc/"
+   ]
+  },
+  {
+   "id": "039",
+   "number": 39,
+   "part": null,
+   "date": null,
+   "duration": 11903,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/028f7b35ed8f79775d1eb6fa7b4f6131/",
+   "title": "Эмоции и Мотивация. Ответы на вопросы. Стрим. Трансляция №39",
+   "duplicates": [
+    "https://rutube.ru/video/5d370992701a7de042b4d50c001674cb/",
+    "https://rutube.ru/video/9ee1105d7d508ec062d3b7fdf078acb0/"
+   ]
+  },
+  {
+   "id": "040",
+   "number": 40,
+   "part": null,
+   "date": null,
+   "duration": 12250,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/32f8a59efa2e22a20d921455d77d3740/",
+   "title": "Весна, яркие эмоции. Разговорный Стрим. Трансляция №40",
+   "duplicates": [
+    "https://rutube.ru/video/9d025a3f56d8ea64f7e24cb5e9601063/",
+    "https://rutube.ru/video/d55de8913efbd69c0b70ba3dcfdb0e16/",
+    "https://rutube.ru/video/d86ea3c3d9fbc1243e876c884a905b96/"
+   ]
+  },
+  {
+   "id": "041",
+   "number": 41,
+   "part": null,
+   "date": null,
+   "duration": 11876,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/20510344f5cf467652435305c6cd6a76/",
+   "title": "Разговорный Стрим. Прямая трансляция №41",
+   "duplicates": [
+    "https://rutube.ru/video/41e0e1ad11cda816fd99f195f054b6c0/"
+   ]
+  },
+  {
+   "id": "042",
+   "number": 42,
+   "part": null,
+   "date": null,
+   "duration": 10616,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/36ba8a80fa5629d5965eb47516d9cc1e/",
+   "title": "Жизнь Игра. Разговорный Стрим. Разгрузка. Трансляция №42",
+   "duplicates": []
+  },
+  {
+   "id": "043",
+   "number": 43,
+   "part": null,
+   "date": null,
+   "duration": 11336,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/4c0e9d3ee90d3c189c850c71d55c22a8/",
+   "title": "Ответы на Жизненные Вопросы Разговорный Стрим Трансляция 43",
+   "duplicates": []
+  },
+  {
+   "id": "044",
+   "number": 44,
+   "part": null,
+   "date": null,
+   "duration": 11760,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/52ad5b1a333de92d0193251e01c696df/",
+   "title": "О пожаре в соборе Нотр-Дам-де-Пари Разговорный Стрим Трансляция 44",
+   "duplicates": []
+  },
+  {
+   "id": "045",
+   "number": 45,
+   "part": null,
+   "date": null,
+   "duration": 10958,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/6d405061b68bc6f1c746950c9a0353c3/",
+   "title": "Откровение. Чувственный эмоциональный Эфир. Трансляция №45",
+   "duplicates": [
+    "https://rutube.ru/video/bb0e9231cefcb73064b21557358873a8/"
+   ]
+  },
+  {
+   "id": "046",
+   "number": 46,
+   "part": null,
+   "date": null,
+   "duration": 11604,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/6d0e6e5a7df23d90c0d6a0115e03c00a/",
+   "title": "Прими Себя таким, какой Ты Есть. Разговорный Стрим. Трансляция №46",
+   "duplicates": [
+    "https://rutube.ru/video/9f17f67b25fab6b9508e46da2f1fcb04/"
+   ]
+  },
+  {
+   "id": "047",
+   "number": 47,
+   "part": null,
+   "date": null,
+   "duration": 12908,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/42c67f85699e9968c8f136ea9f84e1bf/",
+   "title": "Свобода в образе жизни и мышления. Разговорный Стрим. Трансляция №47",
+   "duplicates": [
+    "https://rutube.ru/video/52f26ee495953533afbfe2fe24323fdf/"
+   ]
+  },
+  {
+   "id": "048",
+   "number": 48,
+   "part": null,
+   "date": null,
+   "duration": 11328,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/195ac99cc91524bdcd4f70ff436fe3bb/",
+   "title": "Благословение на труд и приработок. Разговорный Стрим. Трансляция №4",
+   "duplicates": [
+    "https://rutube.ru/video/b224f3892ad933806256cb52e95de900/"
+   ]
+  },
+  {
+   "id": "049",
+   "number": 49,
+   "part": null,
+   "date": null,
+   "duration": 11693,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/4ba04198031683233c6313258373cc8c/",
+   "title": "Разговорный Стрим. Трансляция №49",
+   "duplicates": [
+    "https://rutube.ru/video/e9d29986d8350ccf91679e51a5d1912d/"
+   ]
+  },
+  {
+   "id": "050",
+   "number": 50,
+   "part": null,
+   "date": null,
+   "duration": 12329,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/a0171469f547d441066505c25efb940c/",
+   "title": "Разговорный Стрим. Трансляция №50",
+   "duplicates": [
+    "https://rutube.ru/video/c959120dd1292c41713037d7bc919e9d/",
+    "https://rutube.ru/video/f922ee73ac820805e272ea16efdda759/"
+   ]
+  },
+  {
+   "id": "051",
+   "number": 51,
+   "part": null,
+   "date": null,
+   "duration": 11552,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/205d620e1b04193ad21a1e516259dab0/",
+   "title": "Красота от Свободы. Разговорный Стрим. Трансляция №51",
+   "duplicates": [
+    "https://rutube.ru/video/e49341e3ab65f20a19fb5609703b43ff/"
+   ]
+  },
+  {
+   "id": "052",
+   "number": 52,
+   "part": null,
+   "date": null,
+   "duration": 12157,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/228ff38f3bb603a8e0081b89feaef56c/",
+   "title": "Звёзды 3000 Благословение на Успех и Доход Стрим Трансляция 52",
+   "duplicates": []
+  },
+  {
+   "id": "053",
+   "number": 53,
+   "part": null,
+   "date": null,
+   "duration": 12277,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/33409cab61bd068f7f01d02314cf7fa8/",
+   "title": "Разговорный Стрим. Трансляция №53",
+   "duplicates": [
+    "https://rutube.ru/video/747fe466b587883085fb5cfc63ec60ef/"
+   ]
+  },
+  {
+   "id": "054",
+   "number": 54,
+   "part": null,
+   "date": null,
+   "duration": 11461,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/1d65f100a5335af05b2c4e9e3b1061f3/",
+   "title": "Предпринимательство. Доходы. Разговорный Стрим. Трансляция №54",
+   "duplicates": [
+    "https://rutube.ru/video/396b45c63ae708d81bcc970c6cbd1e58/"
+   ]
+  },
+  {
+   "id": "055",
+   "number": 55,
+   "part": null,
+   "date": null,
+   "duration": 11756,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/38a6b6dfa02628861408bcb5fd8531fb/",
+   "title": "Жизненные темы и вопросы. Разговорный Стрим. Трансляция №55",
+   "duplicates": []
+  },
+  {
+   "id": "056",
+   "number": 56,
+   "part": null,
+   "date": null,
+   "duration": 10905,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/86a4c4f5876df802e0f33f9cb13a1c24/",
+   "title": "Ловец Мыслей. Жизненные вопросы. Разговорный Стрим. Трансляция №56",
+   "duplicates": [
+    "https://rutube.ru/video/b584eaa2d8cdafc6e05821209ad4c975/"
+   ]
+  },
+  {
+   "id": "057",
+   "number": 57,
+   "part": null,
+   "date": null,
+   "duration": 11380,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/12f79cb6e1b7e34b36edd6cc84d9729e/",
+   "title": "Жизненные советы и размышления. Разговорный Стрим. Трансляция №57",
+   "duplicates": [
+    "https://rutube.ru/video/27efc6a9cdee3369ef918be15726b79b/"
+   ]
+  },
+  {
+   "id": "058",
+   "number": 58,
+   "part": null,
+   "date": null,
+   "duration": 11648,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/059c1542f93f509694c1702292b7ad76/",
+   "title": "Игра Разума. Иллюминаты. Разговорный Стрим. Трансляция №58",
+   "duplicates": [
+    "https://rutube.ru/video/bc4ef22c69353fc37c49ae759d347645/"
+   ]
+  },
+  {
+   "id": "059",
+   "number": 59,
+   "part": null,
+   "date": null,
+   "duration": 11407,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/67d8ed22ac05d95810d492cd7d1076a0/",
+   "title": "220 лет со Дня Рождения А. С. Пушкина. Трансляция №59",
+   "duplicates": [
+    "https://rutube.ru/video/faba273da9ca98d8de6e83ef57ee927e/"
+   ]
+  },
+  {
+   "id": "060",
+   "number": 60,
+   "part": null,
+   "date": null,
+   "duration": 10573,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/46a732b865c96fff39e089a7cf950601/",
+   "title": "Серьезные ответы на несерьезные вопросы. Трансляция №60/1",
+   "duplicates": []
+  },
+  {
+   "id": "061",
+   "number": 61,
+   "part": null,
+   "date": null,
+   "duration": 11414,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/941c4e1c141004b0ae1c92d89d9023cf/",
+   "title": "Разговорный Стрим. Трансляция №61",
+   "duplicates": []
+  },
+  {
+   "id": "064",
+   "number": 64,
+   "part": null,
+   "date": null,
+   "duration": 11553,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/c70ec14a5e26870b40ff3e4ebc37b244/",
+   "title": "Воспитание в развитии Человека. Разговорный Стрим. Трансляция №64",
+   "duplicates": []
+  },
+  {
+   "id": "070",
+   "number": 70,
+   "part": null,
+   "date": null,
+   "duration": 11406,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/48cce98a3c4d8bad8def0b7e26b16661/",
+   "title": "Лабиринт Жизни. Разговорный Стрим. Трансляция №70",
+   "duplicates": []
+  },
+  {
+   "id": "072",
+   "number": 72,
+   "part": null,
+   "date": null,
+   "duration": 11597,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/08412ef94010ed2bd2ea819d8447b73c/",
+   "title": "Любовь, Влюблённость. О Женщинах. Разговорный Стрим. Трансляция №72",
+   "duplicates": []
+  },
+  {
+   "id": "073",
+   "number": 73,
+   "part": null,
+   "date": null,
+   "duration": 11361,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/ba523760c346c746b1d69f0bb7fcf3cc/",
+   "title": "ЧТО ЗАСТАВЛЯЕТ ТЕБЯ ЖИТЬ ? Разговорный Стрим. Трансляция №73",
+   "duplicates": []
+  },
+  {
+   "id": "080",
+   "number": 80,
+   "part": null,
+   "date": "2019-08-19",
+   "duration": 10736,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/bff0c42713c5f734b0118248a66dd980/",
+   "title": "19.08.19. Ловец Мыслей. Трансляция №80",
+   "duplicates": []
+  },
+  {
+   "id": "088",
+   "number": 88,
+   "part": null,
+   "date": null,
+   "duration": 9649,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/e7f36639da0722e99a58a92b3404e0f0/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Трансляция №88",
+   "duplicates": []
+  },
+  {
+   "id": "089",
+   "number": 89,
+   "part": null,
+   "date": null,
+   "duration": 10708,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/94a39618541c3f72d06e5e4e820add95/",
+   "title": "КАЧЕЛИ ЖИЗНИ. Ловец Мыслей. Разговорный Стрим. Трансляция №89",
+   "duplicates": []
+  },
+  {
+   "id": "096",
+   "number": 96,
+   "part": null,
+   "date": null,
+   "duration": 8207,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/ac95abe396e1baca6e158a58e55243bb/",
+   "title": "Озимандия. Ловец Мыслей. Разговорный Стрим. Трансляция №96",
+   "duplicates": []
+  },
+  {
+   "id": "102",
+   "number": 102,
+   "part": null,
+   "date": null,
+   "duration": 7660,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/c6602cd16f0ad5c98adf84ef5e64fd47/",
+   "title": "ВЕРНОСТЬ. ЧЕСТЬ. Ловец Мыслей. Разговорный Стрим. Трансляция №102",
+   "duplicates": []
+  },
+  {
+   "id": "103",
+   "number": 103,
+   "part": null,
+   "date": null,
+   "duration": 9163,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/5d2e959582ae118ab43d33c839fc8589/",
+   "title": "ЛЮБОВЬ. Ловец Мыслей. Разговорный Стрим. Трансляция №103",
+   "duplicates": []
+  },
+  {
+   "id": "105-1",
+   "number": 105,
+   "part": 1,
+   "date": null,
+   "duration": 1500,
+   "official": true,
+   "source": "youtube",
+   "url": "https://www.youtube.com/watch?v=xIjKLlOVHQI",
+   "title": "Ловец Мыслей. Разговорный Стрим. Трансляция №105 (Часть 1).",
+   "duplicates": []
+  },
+  {
+   "id": "105-2",
+   "number": 105,
+   "part": 2,
+   "date": null,
+   "duration": 2420,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/6fb70da07fb447ce482654440ae9d820/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Трансляция №105 (Часть 2).",
+   "duplicates": []
+  },
+  {
+   "id": "109",
+   "number": 109,
+   "part": null,
+   "date": null,
+   "duration": 6853,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/d9047d675ff5299f911719097479f8aa/",
+   "title": "Не позволяй душе лениться! Разговорный Стрим. Трансляция №109",
+   "duplicates": []
+  },
+  {
+   "id": "10x",
+   "number": null,
+   "part": null,
+   "date": null,
+   "duration": 8595,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/2212a307f2fcd0a6b1ba6e467b4f51ad/",
+   "title": "КЛЮЧ ОТ ВСЕХ ДВЕРЕЙ. Ловец Мыслей. Разговорный Стрим. Трансляция №10",
+   "duplicates": []
+  },
+  {
+   "id": "151-1",
+   "number": 151,
+   "part": 1,
+   "date": null,
+   "duration": 1756,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/cc55da432c64972d13024ce0720de4ea/",
+   "title": "33. Ловец Мыслей. Разговорный Стрим. Трансляция №151 (Часть 1).",
+   "duplicates": []
+  },
+  {
+   "id": "153",
+   "number": 153,
+   "part": null,
+   "date": null,
+   "duration": 4712,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/a2ba1d4ce418df6f5d19ecb778797fd9/",
+   "title": "3 Сентября. Ловец Мыслей. Разговорный Стрим. Трансляция №153",
+   "duplicates": []
+  },
+  {
+   "id": "159",
+   "number": 159,
+   "part": null,
+   "date": null,
+   "duration": 7984,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/ca83f4520502c9075d972c837ad3dcbf/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая трансляция №159",
+   "duplicates": []
+  },
+  {
+   "id": "163-1",
+   "number": 163,
+   "part": 1,
+   "date": "2021-02-27",
+   "duration": 2704,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/e5935f2460b9fd6494fd264c1568b915/",
+   "title": "Тренировочный Стрим. Трансляция №163. Часть 1.",
+   "duplicates": []
+  },
+  {
+   "id": "165-1",
+   "number": 165,
+   "part": 1,
+   "date": "2021-03-09",
+   "duration": 3224,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/f975b613a6b2126194aa0618d1de85f2/",
+   "title": "Тренировочный Стрим. Трансляция №165 Часть 1.",
+   "duplicates": []
+  },
+  {
+   "id": "166",
+   "number": 166,
+   "part": null,
+   "date": "2021-03-13",
+   "duration": 6620,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/2c538c9993535531a2a7f604877685d1/",
+   "title": "НЕТ НИЧЕГО НЕВОЗМОЖНОГО. Ловец Мыслей. Стрим. Трансляция №166.",
+   "duplicates": []
+  },
+  {
+   "id": "167-1",
+   "number": 167,
+   "part": 1,
+   "date": "2021-03-20",
+   "duration": 2943,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/6c74e68d13d369c8af574e1f66148844/",
+   "title": "Тренировочный Стрим. Трансляция №167 Часть 1.",
+   "duplicates": []
+  },
+  {
+   "id": "170-1",
+   "number": 170,
+   "part": 1,
+   "date": "2021-04-10",
+   "duration": 1951,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/f3ea55c84b65351bc63ebe2226991775/",
+   "title": "Тренировочный Стрим. Трансляция №170. Часть 1.",
+   "duplicates": []
+  },
+  {
+   "id": "178",
+   "number": 178,
+   "part": null,
+   "date": "2021-06-05",
+   "duration": 5949,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/383baf84c6c73126b143842e5bc77d51/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Трансляция №178",
+   "duplicates": []
+  },
+  {
+   "id": "191",
+   "number": 191,
+   "part": null,
+   "date": "2021-08-29",
+   "duration": 7422,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/cbef3b611d0f71a7b100aa950d1b23c9/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №191",
+   "duplicates": []
+  },
+  {
+   "id": "192",
+   "number": 192,
+   "part": null,
+   "date": "2021-09-05",
+   "duration": 5738,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/f1829c7daac263eeedfe4d379a3a6725/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №192",
+   "duplicates": []
+  },
+  {
+   "id": "194",
+   "number": 194,
+   "part": null,
+   "date": "2021-09-19",
+   "duration": 8276,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/01f0d6462f712934d3b6d0700f8f6297/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №194",
+   "duplicates": []
+  },
+  {
+   "id": "195",
+   "number": 195,
+   "part": null,
+   "date": "2021-09-26",
+   "duration": 10103,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/625d0e37190c25357d27e32546beadd3/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №195",
+   "duplicates": []
+  },
+  {
+   "id": "196-2",
+   "number": 196,
+   "part": 2,
+   "date": "2021-10-03",
+   "duration": 5200,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/cba6a598b8f7589dfe35593799dff6f2/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №196 (Часть 2).",
+   "duplicates": []
+  },
+  {
+   "id": "200",
+   "number": 200,
+   "part": null,
+   "date": "2021-10-31",
+   "duration": 10280,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/0079bd28ad812837f9cfe974adaa3de0/",
+   "title": "200я ТРАНСЛЯЦИЯ. Викторина в Честь Юбилея. Розыгрыш Подарков. Идущий к Реке Серж Дур-Дачник.",
+   "duplicates": []
+  },
+  {
+   "id": "207",
+   "number": 207,
+   "part": null,
+   "date": "2021-12-30",
+   "duration": 4679,
+   "official": true,
+   "source": "vk",
+   "url": "https://vkvideo.ru/video-243212096_456239036",
+   "title": "Новогодний Стрим. Как пережить расставание с девушкой. Стрим №207.",
+   "duplicates": [
+    "https://www.youtube.com/watch?v=VuCM23ygxh0"
+   ]
+  },
+  {
+   "id": "208",
+   "number": 208,
+   "part": null,
+   "date": "2022-01-20",
+   "duration": 5957,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/512c719c7b3c39365c7d45aafaba59b6/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №208",
+   "duplicates": []
+  },
+  {
+   "id": "209",
+   "number": 209,
+   "part": null,
+   "date": "2022-02-13",
+   "duration": 7744,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/32b2f0b2055dcae5f3182d2eaec96fe4/",
+   "title": "Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №209",
+   "duplicates": [
+    "https://vk.com/video-182789325_456262267"
+   ]
+  },
+  {
+   "id": "211",
+   "number": 211,
+   "part": null,
+   "date": "2022-02-22",
+   "duration": 2869,
+   "official": false,
+   "source": "rutube",
+   "url": "https://rutube.ru/video/16d6452fb08883345b919e0e574ff463/",
+   "title": "22.02.2022. Ловец Мыслей. Разговорный Стрим. Прямая Трансляция №211",
+   "duplicates": [
+    "https://rutube.ru/video/68d160f4b31d2abe5f6b03ff6a733ac2/"
+   ]
+  }
+ ],
+ "missing": [
+  17,
+  31,
+  33,
+  62,
+  63,
+  65,
+  66,
+  67,
+  68,
+  69,
+  71,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  97,
+  98,
+  99,
+  100,
+  101,
+  104,
+  106,
+  107,
+  108,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  152,
+  154,
+  155,
+  156,
+  157,
+  158,
+  160,
+  161,
+  162,
+  164,
+  168,
+  169,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  193,
+  197,
+  198,
+  199,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  210
+ ],
+ "dates": {
+  "1": "2018-12-18",
+  "80": "2019-08-19",
+  "160": "2021-02-06",
+  "161": "2021-02-13",
+  "162": "2021-02-20",
+  "163": "2021-02-27",
+  "164": "2021-03-06",
+  "165": "2021-03-09",
+  "166": "2021-03-13",
+  "167": "2021-03-20",
+  "168": "2021-03-27",
+  "169": "2021-04-03",
+  "170": "2021-04-10",
+  "171": "2021-04-17",
+  "172": "2021-04-27",
+  "173": "2021-05-01",
+  "174": "2021-05-11",
+  "175": "2021-05-20",
+  "176": "2021-05-25",
+  "177": "2021-05-30",
+  "178": "2021-06-05",
+  "179": "2021-06-13",
+  "180": "2021-06-16",
+  "181": "2021-06-20",
+  "182": "2021-06-26",
+  "183": "2021-07-01",
+  "184": "2021-07-10",
+  "185": "2021-07-18",
+  "186": "2021-07-22",
+  "187": "2021-07-29",
+  "188": "2021-08-03",
+  "189": "2021-08-12",
+  "190": "2021-08-18",
+  "191": "2021-08-29",
+  "192": "2021-09-05",
+  "193": "2021-09-12",
+  "194": "2021-09-19",
+  "195": "2021-09-26",
+  "196": "2021-10-03",
+  "197": "2021-10-10",
+  "198": "2021-10-17",
+  "199": "2021-10-24",
+  "200": "2021-10-31",
+  "201": "2021-11-07",
+  "202": "2021-11-14",
+  "203": "2021-11-21",
+  "204": "2021-12-05",
+  "205": "2021-12-15",
+  "206": "2021-12-26",
+  "207": "2021-12-30",
+  "208": "2022-01-20",
+  "209": "2022-02-13",
+  "210": "2022-02-18",
+  "211": "2022-02-22"
+ }
+}

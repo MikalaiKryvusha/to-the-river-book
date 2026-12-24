@@ -1,0 +1,37 @@
+.kaif/install/
+/KAIF.md
+/KAIF-LOADER.mjs
+/KAIF_ADAPTATION_TASK.md
+/KAIF_UPDATE_TASK.md
+/KAIF_UPDATE_TASK.superseded.md
+/KAIF_ADAPTATION_TASK.superseded.md
+.kaif/backup-*/
+.kaif/update-journal.json
+.kaif/heartbeat.log
+.kaif/guarded-loop.json
+.kaif/refresh-marker.json
+.kaif/work-area-knowledge/
+.kaif/voice-marker.json
+.kaif/subagent-preamble.jsonl
+/FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md
+.kaif/farewell-capture.json
+.kaif/knowledge-moment.json
+.kaif/owner-presence.json
+.kaif/context-window.json
+.kaif/codex-runtime/
+.kaif/test-debt.json
+.kaif/kimi-voice.log
+.kaif/contour-window/
+.kaif/.contour-tmp/
+interviews/decisions/*.lock
+.kaif/update-rehearsal.json
+
+# to-the-river: тяжёлые и локальные данные
+/.venv/
+/data/audio/
+/data/models/
+/data/asr/
+/data/tmp/
+
+# Портрет голоса владельца: только локально, репозиторий публичный
+/AUTHOR_STYLOMETRY.md
